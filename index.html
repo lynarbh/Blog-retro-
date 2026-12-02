@@ -33,7 +33,27 @@
       <!-- 3. Dessin -->
       <section class="case dessin">
         <h2>✎ Dessine</h2>
-        <p class="a-venir">(zone de dessin à venir)</p>
+
+        <!-- Le tirage : un thème de dessin au hasard -->
+        <button type="button" id="tirage">Que dessiner ?</button>
+        <!-- Le thème tiré est lu à voix haute à chaque changement -->
+        <p id="theme" aria-live="polite">Touche le bouton pour avoir un thème ♡</p>
+
+        <!-- La feuille blanche -->
+        <canvas id="feuille" width="300" height="200" aria-label="Zone de dessin"></canvas>
+
+        <!-- Les couleurs : data-couleur est ce que lit le JavaScript -->
+        <div class="palette">
+          <button type="button" data-couleur="#5a2a4a" style="background:#5a2a4a" aria-label="Prune"></button>
+          <button type="button" data-couleur="#ff8fc7" style="background:#ff8fc7" aria-label="Rose"></button>
+          <button type="button" data-couleur="#c9a7f5" style="background:#c9a7f5" aria-label="Lilas"></button>
+          <button type="button" data-couleur="#8fd3ff" style="background:#8fd3ff" aria-label="Bleu ciel"></button>
+          <button type="button" data-couleur="#9ff0b8" style="background:#9ff0b8" aria-label="Vert menthe"></button>
+          <button type="button" data-couleur="#fff19a" style="background:#fff19a" aria-label="Jaune"></button>
+          <button type="button" data-couleur="#ffffff" style="background:#ffffff" aria-label="Gomme (blanc)"></button>
+        </div>
+
+        <button type="button" id="effacer">Tout effacer</button>
       </section>
 
       <!-- 4. Jeux -->
@@ -83,5 +103,6 @@
   <script src="js/Evenement.js"></script>
   <script src="data/evenements.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/dessin.js"></script>
 </body>
 </html>

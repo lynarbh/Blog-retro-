@@ -239,6 +239,86 @@ body {
   margin-right: 0.4rem;
 }
 
+/* ---------- Mini-jeu dessin (style Paint rose) ---------- */
+/* les boutons "Que dessiner ?" et "Tout effacer" : en relief, comme les filtres */
+#tirage,
+#effacer {
+  font-family: inherit;
+  font-size: 1.2rem;
+  color: var(--texte);
+  background: var(--blanc);
+  border: 2px outset var(--rose);
+  padding: 0.2rem 0.8rem;
+  cursor: pointer;
+}
+
+#tirage {
+  background: var(--rose-fonce);
+  color: var(--blanc);
+}
+
+#tirage:hover,
+#effacer:hover {
+  border-style: inset;
+}
+
+/* le thème tiré, dans une petite boîte blanche */
+#theme {
+  background: var(--blanc);
+  border: 2px inset var(--rose);
+  padding: 0.2rem 0.5rem;
+  margin: 0.6rem 0;
+  min-height: 1.6em;
+  color: var(--rose-fonce);
+}
+
+/* le thème arrive en grossissant (moins d'une seconde) */
+#theme.nouveau {
+  animation: arrive 0.4s ease-out;
+}
+
+@keyframes arrive {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* pas d'animation pour ceux qui l'ont désactivée */
+@media (prefers-reduced-motion: reduce) {
+  #theme.nouveau { animation: none; }
+}
+
+/* la feuille blanche, creusée comme dans Paint */
+#feuille {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;    /* même proportion que width="300" height="200" */
+  background: var(--blanc);
+  border: 3px inset var(--rose);
+  cursor: crosshair;
+  touch-action: none;      /* sur téléphone : dessiner sans faire défiler la page */
+}
+
+/* les petites cases de couleur en bas */
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin: 0.6rem 0;
+}
+
+.palette button {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px outset var(--rose);
+  cursor: pointer;
+}
+
+/* la couleur choisie (classe ajoutée par le JS) */
+.palette button.actif {
+  border: 3px solid var(--rose-fonce);
+  outline: 2px solid var(--blanc);
+}
+
 /* ---------- Grand écran (ordinateur) ---------- */
 @media (min-width: 900px) {
   .grille {
