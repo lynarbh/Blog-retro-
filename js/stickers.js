@@ -3,8 +3,8 @@
 // et ils sautent quand on clique dessus
 // =========================================
 
-// Tous les stickers : autour de la page, dans la bannière et dans la bande
-const stickers = document.querySelectorAll(".sticker-saut, .deco-banniere, .bande-stickers img");
+// Tous les stickers : autour de la page, dans la bannière, dans la bande et les gifs
+const stickers = document.querySelectorAll(".sticker-saut, .deco-banniere, .bande-stickers img, .gif");
 
 // Le sticker qu'on tient (null = aucun)
 let stickerTenu = null;
@@ -33,6 +33,15 @@ stickers.forEach((sticker) => {
   sticker.addEventListener("click", () => {
     if (aBouge === false) {
       sticker.classList.add("saute");
+      if (sticker.id === "sticker-ramune") {
+        // la bouteille s'ouvre : pschitt + des bulles (comme sur le site uyumuyu)
+        ouvrirBouteille(sticker);
+      } else {
+        // un petit "boing" (son libre de droits, Freesound CC0)
+        const boing = new Audio("assets/sons/boing.mp3");
+        boing.volume = 0.4;
+        boing.play();
+      }
     }
   });
 
@@ -64,3 +73,38 @@ document.addEventListener("pointerup", () => {
     stickerTenu = null;
   }
 });
+
+// ---------- LA BOUTEILLE DE RAMUNE : pschitt + des bulles ----------
+function ouvrirBouteille(bouteille) {
+  // le bruit de la bouteille qu'on ouvre (son libre de droits, Freesound CC0)
+  const pschitt = new Audio("assets/sons/bouteille.mp3");
+  pschitt.volume = 0.5;
+  pschitt.play();
+
+  // le goulot de la bouteille, là d'où sortent les bulles
+  const cadre = bouteille.getBoundingClientRect();
+  const x = cadre.left + cadre.width / 2;
+  const y = cadre.top + cadre.height * 0.1;
+
+  // 20 bulles de tailles différentes, qui montent en s'éparpillant
+  for (let i = 0; i < 20; i++) {
+    const bulle = document.createElement("span");
+    bulle.className = "bulle";
+    const taille = 8 + Math.random() * 18;
+    bulle.style.width = taille + "px";
+    bulle.style.height = taille + "px";
+    bulle.style.left = x + "px";
+    bulle.style.top = y + "px";
+    // la direction : un peu à gauche ou à droite, et vers le haut
+    bulle.style.setProperty("--x", (Math.random() - 0.5) * 200 + "px");
+    bulle.style.setProperty("--y", -(80 + Math.random() * 200) + "px");
+    // elles ne partent pas toutes en même temps
+    bulle.style.animationDelay = Math.random() * 0.3 + "s";
+    document.body.appendChild(bulle);
+
+    // la bulle a fini de monter : elle disparaît
+    bulle.addEventListener("animationend", () => {
+      bulle.remove();
+    });
+  }
+}

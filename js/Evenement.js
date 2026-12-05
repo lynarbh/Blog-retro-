@@ -18,6 +18,12 @@ class Evenement {
     return h + "h" + m;
   }
 
+  // Le lien "où regarder" : la page JustWatch du titre, qui montre
+  // les plateformes légales où il est disponible (Netflix, Disney+, Prime…)
+  lienRegarder() {
+    return "https://www.justwatch.com/fr/recherche?q=" + encodeURIComponent(this.titre);
+  }
+
   // Le HTML d'une carte, façon affiche minimaliste
   carte() {
     // si on n'a pas encore d'image, on met une case vide à la place
@@ -34,6 +40,7 @@ class Evenement {
           <span class="label">${this.type}</span> ${this.dureeTexte()}<br>
           <span class="label">réalisé par</span> ${this.realisateur}
         </p>
+        <a class="regarder" href="${this.lienRegarder()}" target="_blank" rel="noopener">▶ où regarder</a>
       </li>`;
   }
 }

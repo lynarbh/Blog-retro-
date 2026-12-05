@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- baguette magique (dessinée pour le blog) -->
+  <line x1="12" y1="12" x2="29" y2="29" stroke="#e0459b" stroke-width="5" stroke-linecap="round"/>
+  <line x1="12" y1="12" x2="29" y2="29" stroke="#ffd9ec" stroke-width="2.6" stroke-linecap="round"/>
+  <line x1="22" y1="22" x2="24" y2="24" stroke="#ff8fc7" stroke-width="2.6"/>
+  <line x1="25" y1="25" x2="27" y2="27" stroke="#ff8fc7" stroke-width="2.6"/>
+  <polygon points="7.2,1.4 11.3,6.1 17.3,4.7 14.1,10.0 17.3,15.3 11.3,13.9 7.2,18.6 6.7,12.4 1.0,10.0 6.7,7.6" fill="#ffe066" stroke="#e0a800" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="8" cy="8.5" r="1.3" fill="#ffffff"/>
+  <path d="M25 6 l0.8 2 l2 0.8 l-2 0.8 l-0.8 2 l-0.8 -2 l-2 -0.8 l2 -0.8 z" fill="#ffffff" stroke="#e0459b" stroke-width="0.7"/>
+</svg>

@@ -5,23 +5,12 @@
 // =========================================
 
 
-// ---------- UN PETIT "BIP" (comme createjs.Sound dans le cours) ----------
-// Le navigateur fabrique le son lui-même : pas besoin de fichier mp3
-let audio = null;
-
-function bip(frequence) {
-  // Le son ne peut démarrer qu'après un clic : je le crée au premier bip
-  if (audio === null) {
-    audio = new AudioContext();
-  }
-  const son = audio.createOscillator();   // une note
-  const volume = audio.createGain();      // son volume
-  son.frequency.value = frequence;        // aigu ou grave
-  volume.gain.value = 0.1;                // pas trop fort
-  son.connect(volume);
-  volume.connect(audio.destination);
-  son.start();
-  son.stop(audio.currentTime + 0.12);     // un bip très court
+// ---------- LES SONS (comme createjs.Sound.play dans le cours) ----------
+// Les sons sont dans assets/sons (sons libres de droits, Freesound CC0)
+function jouer(nom) {
+  const son = new Audio("assets/sons/" + nom + ".mp3");
+  son.volume = 0.5;
+  son.play();
 }
 
 
@@ -39,7 +28,7 @@ document.querySelectorAll(".glacage").forEach((bouton) => {
     gateau.style.setProperty("--glacage", bouton.dataset.couleur);
     document.querySelectorAll(".glacage").forEach((b) => b.classList.remove("actif"));
     bouton.classList.add("actif");
-    bip(660);
+    jouer("clic");
   });
 });
 
@@ -95,7 +84,7 @@ document.addEventListener("pointermove", (e) => {
 document.addEventListener("pointerup", () => {
   if (objetAttrape !== null) {
     objetAttrape.style.cursor = ""; // la main ouverte revient
-    bip(880);
+    jouer("pop");
     // 3. C'est la fraise, posée tout en haut ? Le gâteau est fini !
     if (objetAttrape.classList.contains("fraise") && estDansLaZone(objetAttrape)) {
       gagner();
@@ -127,7 +116,7 @@ function gagner() {
   zoneGateau.classList.add("gagne");
   zonePose.classList.add("reussi");
   messageGateau.textContent = "♡ Ton gâteau est prêt ! " + nbBonbons + " décorations, note : " + note;
-  bip(1046);
+  jouer("magie");
 }
 
 // Recommencer : j'enlève tous les bonbons posés
@@ -160,7 +149,7 @@ document.querySelectorAll(".touche").forEach((touche) => {
     // 4 chiffres maximum
     if (codeTape.length < 4) {
       codeTape = codeTape + touche.dataset.chiffre;
-      bip(500 + touche.dataset.chiffre * 50); // chaque touche a sa note
+      jouer("touche");
       // Au premier chiffre, j'efface "Saisir code" (ou "Code erroné")
       if (ecran.textContent === texteDepart || ecran.textContent === texteErreur) {
         ecran.textContent = "";
@@ -179,12 +168,12 @@ document.querySelector("#valider").addEventListener("click", () => {
     porte.classList.add("ouverte");
     coffre.classList.add("ouvert"); // les paillettes brillent
     messageCoffre.textContent = "♡ Bravo ! Tu as trouvé le Tamagotchi en " + essais + " essai(s) !";
-    bip(1046);
+    jouer("magie");
   } else {
     codeTape = "";
     ecran.textContent = texteErreur;
     porte.classList.add("tremble");
-    bip(200); // un son grave = erreur
+    jouer("erreur");
     // Après 1,5 seconde, l'écran revient au départ (si on n'a pas déjà retapé)
     setTimeout(() => {
       if (codeTape === "") {
