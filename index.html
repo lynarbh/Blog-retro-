@@ -12,8 +12,9 @@
 
   <!-- Petits cœurs et étoiles qui tombent doucement (pure déco, cachés au lecteur d'écran) -->
   <div class="chute" aria-hidden="true">
-    <span>♡</span><span>✿</span><span>★</span><span>♡</span><span>✿</span>
-    <span>★</span><span>♡</span><span>✿</span><span>★</span><span>♡</span>
+    <span>♡</span><span><img src="assets/deco/fraise.png" alt=""></span><span>★</span>
+    <span>♡</span><span>✿</span><span><img src="assets/deco/coeur-rouge.png" alt=""></span>
+    <span>♡</span><span>✿</span><span><img src="assets/deco/flan.png" alt=""></span><span>♡</span>
   </div>
 
   <!-- Stickers posés autour de la fenêtre : on peut cliquer dessus, ils sautent ! -->
@@ -196,12 +197,132 @@
           <!-- 4. Jeux -->
           <section class="page-carnet" id="coin-jeux">
             <h2>jeux ♥</h2>
-            <p class="a-venir">(carrousel à venir)</p>
-            <div class="rangee-stickers">
-              <img src="assets/deco/tamagotchi.png" alt="">
-              <img src="assets/deco/toast-lapin.png" alt="">
-              <img src="assets/deco/pingouin.png" alt="">
+
+            <div class="mini-jeux">
+
+              <!-- Jeu 1 : la pâtisserie (glisser-déposer, comme "la cerise sur le gâteau") -->
+              <div class="jeu">
+                <p class="jeu-titre">patisserie.exe <span aria-hidden="true">_ □ X</span></p>
+                <p class="jeu-consigne">1. Choisis le glaçage. 2. Attrape les bonbons du plateau. 3. Pose la fraise tout en haut !</p>
+
+                <!-- les boutons du glaçage -->
+                <div class="glacages">
+                  <button type="button" class="glacage" data-couleur="#ff8fc7" style="background:#ff8fc7" aria-label="Glaçage fraise"></button>
+                  <button type="button" class="glacage" data-couleur="#8b5a3c" style="background:#8b5a3c" aria-label="Glaçage chocolat"></button>
+                  <button type="button" class="glacage" data-couleur="#fff3c4" style="background:#fff3c4" aria-label="Glaçage vanille"></button>
+                  <button type="button" class="glacage" data-couleur="#a8e6cf" style="background:#a8e6cf" aria-label="Glaçage menthe"></button>
+                  <button type="button" class="glacage" data-couleur="#c9b6f2" style="background:#c9b6f2" aria-label="Glaçage myrtille"></button>
+                </div>
+
+                <div class="zone-gateau">
+                  <!-- le gâteau, dessiné en CSS -->
+                  <div class="gateau" id="gateau" aria-hidden="true">
+                    <div class="zone-pose">fraise ici</div>
+                    <div class="etage-haut"></div>
+                    <div class="etage-bas"></div>
+                    <div class="assiette"></div>
+                  </div>
+
+                  <!-- le plateau : chaque bonbon se copie quand on l'attrape -->
+                  <div class="plateau">
+                    <img class="garniture modele" id="fraise" src="assets/deco/fraise.png" alt="Fraise">
+                    <img class="garniture modele" src="assets/deco/bouton-coeur.png" alt="Bonbon cœur">
+                    <img class="garniture modele" src="assets/deco/bouton-fleur.png" alt="Bonbon fleur">
+                    <img class="garniture modele" src="assets/deco/bouton-bleu.png" alt="Bonbon bleu">
+                    <img class="garniture modele" src="assets/deco/pomme.png" alt="Pomme">
+                  </div>
+
+                  <!-- l'écran de victoire, caché au départ -->
+                  <div class="bravo" id="bravo">
+                    <p>★ Délicieux ! ★</p>
+                    <p class="etoiles" id="etoiles"></p>
+                  </div>
+                </div>
+
+                <!-- le message, lu à voix haute -->
+                <p class="jeu-message" id="message-gateau" aria-live="polite">Le gâteau attend sa fraise…</p>
+                <button type="button" class="jeu-bouton" id="recommencer-gateau">Recommencer</button>
+              </div>
+
+              <!-- Jeu 2 : la boîte à bijoux (code à 4 chiffres, comme le coffre-fort) -->
+              <div class="jeu">
+                <p class="jeu-titre">boite-a-bijoux.exe <span aria-hidden="true">_ □ X</span></p>
+                <p class="jeu-consigne">Indice : l'année où tout commence sur notre blog ♡</p>
+
+                <div class="coffre-jeu">
+                  <!-- le coffre : le trésor est caché derrière la porte -->
+                  <div class="coffre">
+                    <img class="tresor" src="assets/deco/tamagotchi.png" alt="Un Tamagotchi rose">
+                    <!-- les paillettes qui apparaissent à l'ouverture -->
+                    <span class="paillette" aria-hidden="true">✦</span>
+                    <span class="paillette" aria-hidden="true">✧</span>
+                    <span class="paillette" aria-hidden="true">✦</span>
+                    <span class="paillette" aria-hidden="true">♡</span>
+                    <div class="porte" id="porte"><span class="poignee">♥</span></div>
+                  </div>
+
+                  <!-- l'écran et le clavier -->
+                  <div class="clavier">
+                    <p class="ecran" id="ecran" aria-live="polite">Saisir code</p>
+                    <button type="button" class="touche" data-chiffre="1">1</button>
+                    <button type="button" class="touche" data-chiffre="2">2</button>
+                    <button type="button" class="touche" data-chiffre="3">3</button>
+                    <button type="button" class="touche" data-chiffre="4">4</button>
+                    <button type="button" class="touche" data-chiffre="5">5</button>
+                    <button type="button" class="touche" data-chiffre="6">6</button>
+                    <button type="button" class="touche" data-chiffre="7">7</button>
+                    <button type="button" class="touche" data-chiffre="8">8</button>
+                    <button type="button" class="touche" data-chiffre="9">9</button>
+                    <button type="button" class="touche" data-chiffre="0">0</button>
+                    <button type="button" class="valider" id="valider" aria-label="Valider le code">✓</button>
+                  </div>
+                </div>
+
+                <p class="jeu-message" id="message-coffre" aria-live="polite">La boîte est fermée à clé…</p>
+              </div>
+
             </div>
+
+            <!-- Des liens vers les vrais jeux rétro, sur internet -->
+            <h3 class="sous-titre">jeux rétro sur internet ✿</h3>
+            <ul class="liens-jeux">
+              <li>
+                <a href="https://poki.com/fr/g/papas-cupcakeria" target="_blank" rel="noopener">
+                  <img src="assets/jeux/papas-cupcakeria.jpg" alt="">
+                  <span>Papa's Cupcakeria<small>2012 · fais des cupcakes</small></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://poki.com/fr/g/papas-freezeria" target="_blank" rel="noopener">
+                  <img src="assets/jeux/papas-freezeria.jpg" alt="">
+                  <span>Papa's Freezeria<small>2011 · des glaces à la chaîne</small></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.girlsgogames.com/game/red-velvet-cake-saras-cooking-class" target="_blank" rel="noopener">
+                  <img src="assets/jeux/sara-cooking-class.jpg" alt="">
+                  <span>Sara's Cooking Class<small>cuisine un red velvet</small></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.stardoll.com/fr/" target="_blank" rel="noopener">
+                  <img src="assets/jeux/stardoll.png" alt="">
+                  <span>Stardoll<small>2004 · habille ta poupée</small></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.girlsgogames.com/game/lady-popular" target="_blank" rel="noopener">
+                  <img src="assets/jeux/lady-popular.jpg" alt="">
+                  <span>Lady Popular<small>2009 · mode et relooking</small></span>
+                </a>
+              </li>
+              <li>
+                <a href="https://poki.com/fr/g/bad-ice-cream" target="_blank" rel="noopener">
+                  <img src="assets/jeux/bad-ice-cream.jpg" alt="">
+                  <span>Bad Ice-Cream<small>2010 · à jouer à deux</small></span>
+                </a>
+              </li>
+            </ul>
           </section>
 
         </div>
@@ -266,5 +387,6 @@
   <script src="js/dessin.js"></script>
   <script src="js/calendrier.js"></script>
   <script src="js/stickers.js"></script>
+  <script src="js/jeux.js"></script>
 </body>
 </html>

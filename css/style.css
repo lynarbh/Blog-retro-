@@ -495,29 +495,21 @@ html {
   width: 5rem;
 }
 
-/* une rangée de stickers sous "jeux" */
-.rangee-stickers {
-  display: flex;
-  gap: 1rem;
-  margin-top: 0.6rem;
-}
-
-.rangee-stickers img {
-  height: 4rem;
-}
 
 /* =========================================
    LE PAINT (mini-jeu dessin)
    ========================================= */
-.paint {
+.paint,
+.jeu {
   background: #d4e9f7;                 /* le bleu-gris des vieux logiciels */
   border: 2px solid var(--bleu-fonce);
   box-shadow: 3px 3px 0 var(--rose);
   line-height: normal;
 }
 
-/* la barre de titre du logiciel */
-.paint-titre {
+/* la barre de titre du logiciel (aussi pour les mini-jeux) */
+.paint-titre,
+.jeu-titre {
   display: flex;
   justify-content: space-between;
   margin: 0;
@@ -526,7 +518,8 @@ html {
   color: var(--blanc);
 }
 
-.paint-titre span {
+.paint-titre span,
+.jeu-titre span {
   background: var(--blanc);
   color: var(--texte);
   padding: 0 0.3rem;
@@ -639,6 +632,417 @@ html {
 @keyframes arrive {
   from { transform: scale(0.8); opacity: 0; }
   to   { transform: scale(1);   opacity: 1; }
+}
+
+/* =========================================
+   LES MINI-JEUX
+   ========================================= */
+/* les deux jeux côte à côte s'il y a la place, sinon l'un sous l'autre */
+.mini-jeux {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+}
+
+.jeu-consigne,
+.jeu-message {
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+}
+
+.jeu-message {
+  min-height: 1.6em;
+  color: var(--rose-fonce);
+}
+
+.jeu-bouton {
+  margin: 0 0.5rem 0.5rem;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--texte);
+  background: var(--blanc);
+  border: 2px outset var(--rose);
+  cursor: pointer;
+}
+
+/* ---------- Jeu 1 : la pâtisserie ---------- */
+/* les 5 boutons ronds du glaçage */
+.glacages {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 0.5rem 0.4rem;
+}
+
+.glacage {
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px solid var(--blanc);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--rose-fonce);
+  cursor: pointer;
+}
+
+.glacage.actif {
+  transform: scale(1.2);
+}
+
+/* la cuisine : papier peint à rayures roses et un comptoir en bas */
+.zone-gateau {
+  position: relative;
+  height: 17rem;
+  margin: 0 0.5rem;
+  background:
+    linear-gradient(transparent 80%, #f7c6dd 80% 83%, #ffe4f2 83%),
+    repeating-linear-gradient(90deg, #fff0f7 0 1.2rem, #ffd9ec 1.2rem 2.4rem);
+  border: 3px solid var(--rose-fonce);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* le gâteau, à droite, posé sur le comptoir */
+.gateau {
+  --glacage: var(--rose);    /* la couleur change avec les boutons */
+  position: absolute;
+  right: 1rem;
+  bottom: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* la zone où poser la fraise, en pointillés */
+.zone-pose {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--rose-fonce);
+  border: 2px dashed var(--rose-fonce);
+  border-radius: 50%;
+}
+
+/* la fraise est posée : on cache les pointillés et le texte */
+.zone-pose.reussi {
+  color: transparent;
+  border-color: transparent;
+}
+
+/* les deux étages : de la génoise avec du glaçage qui coule */
+.etage-haut,
+.etage-bas {
+  position: relative;
+  background: #fff3e0;
+  border: 2px solid #d9a877;
+  border-radius: 0.8rem 0.8rem 0.3rem 0.3rem;
+  /* des vermicelles de toutes les couleurs */
+  background-image:
+    radial-gradient(circle, #ff5fa2 2px, transparent 3px),
+    radial-gradient(circle, #6fb6e0 2px, transparent 3px),
+    radial-gradient(circle, #ffd23f 2px, transparent 3px);
+  background-size: 1.6rem 1.2rem;
+  background-position: 0.2rem 1.6rem, 0.9rem 2rem, 0.5rem 2.5rem;
+}
+
+.etage-haut {
+  width: 6.5rem;
+  height: 3rem;
+}
+
+.etage-bas {
+  width: 10rem;
+  height: 4rem;
+}
+
+/* le glaçage en haut de chaque étage, avec des gouttes rondes */
+.etage-haut::before,
+.etage-bas::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  height: 1.4rem;
+  border-radius: 0.8rem 0.8rem 0 0;
+  background:
+    radial-gradient(circle at 50% 0, var(--glacage) 0.6rem, transparent 0.65rem) 0 0.5rem / 1.3rem 1rem repeat-x,
+    linear-gradient(var(--glacage), var(--glacage)) 0 0 / 100% 0.7rem no-repeat;
+}
+
+.assiette {
+  width: 12rem;
+  height: 0.7rem;
+  background: var(--blanc);
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 1rem;
+}
+
+/* le plateau des bonbons, à gauche */
+.plateau {
+  position: absolute;
+  left: 0.4rem;
+  top: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  background: var(--blanc);
+  border: 2px dashed var(--rose);
+  border-radius: 1rem;
+}
+
+/* les bonbons qu'on attrape */
+.garniture {
+  width: 2.4rem;
+  cursor: grab;            /* la main ouverte */
+  touch-action: none;      /* sur téléphone : déplacer sans faire défiler la page */
+  filter: drop-shadow(2px 2px 0 var(--blanc));
+}
+
+/* une copie posée dans la cuisine */
+.zone-gateau > .garniture {
+  position: absolute;
+}
+
+/* l'écran de victoire */
+.bravo {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  translate: -50% 0;
+  padding: 0.3rem 1rem;
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--blanc);
+  background: var(--rose-fonce);
+  border: 3px solid var(--blanc);
+  border-radius: 1rem;
+  box-shadow: 0 0 0 3px var(--rose-fonce);
+  pointer-events: none;
+}
+
+.bravo p {
+  margin: 0;
+}
+
+.etoiles {
+  color: #ffe066;
+  letter-spacing: 0.2rem;
+}
+
+/* la classe "gagne" (ajoutée par le JS) montre l'écran qui rebondit */
+.zone-gateau.gagne .bravo {
+  display: block;
+  animation: saute 0.6s ease-out;
+}
+
+/* ---------- Jeu 2 : la boîte à bijoux ---------- */
+.coffre-jeu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem;
+}
+
+/* la boîte rose, avec le trésor au milieu */
+.coffre {
+  position: relative;
+  width: 8rem;
+  height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rose-clair);
+  border: 4px solid var(--rose-fonce);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--bleu);
+}
+
+.tresor {
+  width: 5rem;
+}
+
+/* la porte cache le trésor ; elle tourne autour de son bord gauche */
+.porte {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, var(--blanc) 2px, transparent 3px) 0 0 / 1.2rem 1.2rem,
+    linear-gradient(135deg, #ffb3d9, var(--rose) 50%, #ff6fb5);
+  border: 3px solid var(--rose-fonce);
+  border-radius: 8px;
+  transform-origin: left;
+  transition: transform 0.8s;
+}
+
+/* la porte ouverte (classe ajoutée par le JS) */
+.porte.ouverte {
+  transform: perspective(500px) rotateY(-105deg);
+  cursor: pointer;
+}
+
+/* la poignée en forme de cœur */
+.poignee {
+  position: absolute;
+  right: 0.5rem;
+  top: 2.6rem;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--blanc);
+  text-shadow: 2px 2px 0 var(--rose-fonce);
+}
+
+/* la porte tremble quand le code est faux */
+.porte.tremble {
+  animation: tremble 0.4s;
+}
+
+@keyframes tremble {
+  25% { translate: -5px 0; }
+  75% { translate: 5px 0; }
+}
+
+/* les paillettes, cachées tant que la boîte est fermée */
+.paillette {
+  position: absolute;
+  font-size: 1.3rem;
+  color: #ffd23f;
+  text-shadow: 0 0 4px var(--blanc);
+  opacity: 0;
+}
+
+.paillette:nth-of-type(1) { left: 0.3rem;  top: 0.2rem; }
+.paillette:nth-of-type(2) { right: 0.4rem; top: 0.6rem; }
+.paillette:nth-of-type(3) { left: 0.6rem;  bottom: 0.3rem; }
+.paillette:nth-of-type(4) { right: 0.5rem; bottom: 0.2rem; color: var(--rose-fonce); }
+
+/* la boîte est ouverte : les paillettes brillent */
+.coffre.ouvert .paillette {
+  animation: brille 1s ease-in-out infinite alternate;
+}
+
+.coffre.ouvert .paillette:nth-of-type(even) {
+  animation-delay: 0.5s;
+}
+
+@keyframes brille {
+  from { opacity: 0.2; transform: scale(0.6); }
+  to   { opacity: 1;   transform: scale(1.3) rotate(20deg); }
+}
+
+/* le clavier : 3 colonnes de touches rondes */
+.clavier {
+  display: grid;
+  grid-template-columns: repeat(3, 2.4rem);
+  gap: 4px;
+  padding: 0.5rem;
+  background: var(--bleu-clair);
+  border: 3px solid var(--bleu-fonce);
+  border-radius: 12px;
+}
+
+/* l'écran LCD, comme un vieux téléphone */
+.ecran {
+  grid-column: 1 / -1;     /* prend toute la largeur */
+  margin: 0 0 0.2rem;
+  padding: 0.1rem;
+  text-align: center;
+  color: #3d5a2a;
+  background: #c8f0b4;
+  border: 2px inset var(--bleu-fonce);
+  border-radius: 4px;
+  min-height: 1.6em;
+}
+
+.touche,
+.valider {
+  height: 2.2rem;
+  font-family: inherit;
+  font-size: 1.3rem;
+  color: var(--texte);
+  background: var(--blanc);
+  border: 2px solid var(--rose);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--rose-fonce);
+  cursor: pointer;
+}
+
+/* le bouton ✓ prend 2 cases */
+.valider {
+  grid-column: span 2;
+  border-radius: 1.1rem;
+  background: var(--rose-fonce);
+  color: var(--blanc);
+}
+
+/* la touche s'enfonce quand on appuie */
+.touche:active,
+.valider:active {
+  translate: 0 3px;
+  box-shadow: none;
+}
+
+/* ---------- Les liens vers les jeux sur internet ---------- */
+.sous-titre {
+  margin: 1.6rem 0 0.4rem;
+  font-size: 1.4rem;
+  font-weight: normal;
+  color: var(--rose-fonce);
+}
+
+.liens-jeux {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* chaque jeu : l'image en haut, le nom en dessous */
+.liens-jeux a {
+  display: block;
+  height: 100%;
+  padding: 0.3rem;
+  line-height: 1.1;
+  color: var(--texte);
+  text-decoration: none;
+  background: var(--blanc);
+  border: 2px solid var(--rose);
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--bleu);
+  transition: transform 0.2s;
+}
+
+/* au survol, le bouton se penche */
+.liens-jeux a:hover,
+.liens-jeux a:focus-visible {
+  background: var(--rose-clair);
+  transform: rotate(-2deg) scale(1.04);
+}
+
+/* l'icône du jeu, dans un cadre toujours de la même taille */
+.liens-jeux img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: contain;      /* l'image entière, sans être coupée */
+  background: var(--rose-clair);
+  border-radius: 4px;
+  margin-bottom: 0.3rem;
+}
+
+/* la petite description sous le nom */
+.liens-jeux small {
+  display: block;
+  font-size: 1rem;
+  color: var(--rose-fonce);
 }
 
 /* =========================================
@@ -859,12 +1263,13 @@ html {
   50% { color: var(--bleu-fonce); }
 }
 
-/* 2. Les cœurs et étoiles qui tombent */
+/* 2. Les cœurs et étoiles qui tombent DEVANT la page
+   (comme les flocons du site uyumuyu : tomber + se balancer) */
 .chute {
   position: fixed;
   inset: 0;
-  z-index: 0;                /* derrière la fenêtre */
-  pointer-events: none;      /* on ne peut pas cliquer dessus */
+  z-index: 9999;             /* devant tout le reste */
+  pointer-events: none;      /* les clics passent à travers */
   overflow: hidden;
 }
 
@@ -874,8 +1279,13 @@ html {
   color: var(--blanc);
   font-size: 1.6rem;
   text-shadow: 0 0 4px var(--rose-fonce);
-  /* deux animations : tomber + se balancer */
-  animation: tombe 12s linear infinite, balance 3s ease-in-out infinite;
+  /* deux animations : tomber (10 s) + se balancer (3 s) */
+  animation: tombe 10s linear infinite, balance 3s ease-in-out infinite;
+}
+
+/* quelques petits stickers tombent aussi */
+.chute img {
+  width: 2.2rem;
 }
 
 /* chaque élément a sa place et son moment */
@@ -884,18 +1294,18 @@ html {
 .chute span:nth-child(3)  { left: 22%; animation-delay: 8s, 0.5s; }
 .chute span:nth-child(4)  { left: 34%; animation-delay: 2s, 1.5s; }
 .chute span:nth-child(5)  { left: 46%; animation-delay: 6s, 0.2s; }
-.chute span:nth-child(6)  { left: 58%; animation-delay: 10s, 1.2s; }
+.chute span:nth-child(6)  { left: 58%; animation-delay: 9s, 1.2s; }
 .chute span:nth-child(7)  { left: 70%; animation-delay: 1s, 0.8s; }
 .chute span:nth-child(8)  { left: 80%; animation-delay: 5s, 0.3s; }
-.chute span:nth-child(9)  { left: 90%; animation-delay: 9s, 1.7s; }
-.chute span:nth-child(10) { left: 97%; animation-delay: 3s, 0.6s; }
+.chute span:nth-child(9)  { left: 88%; animation-delay: 7s, 1.7s; }
+.chute span:nth-child(10) { left: 95%; animation-delay: 3s, 0.6s; }
 
 @keyframes tombe {
-  to { top: 105%; }
+  to { top: 100%; }
 }
 
 @keyframes balance {
-  50% { transform: translateX(40px) rotate(20deg); }
+  50% { transform: translateX(80px); }
 }
 
 /* 3. Les stickers autour de la fenêtre : ils flottent et sautent au clic */
@@ -903,7 +1313,6 @@ html {
   display: none;             /* cachés sur téléphone */
   position: absolute;
   z-index: 3;
-  cursor: pointer;
   filter: drop-shadow(3px 3px 0 var(--blanc)) drop-shadow(2px 2px 0 var(--rose-fonce));
   animation: flotte 3s ease-in-out infinite;   /* flotte doucement de haut en bas */
 }
@@ -922,8 +1331,26 @@ html {
   50% { transform: translateY(-10px); }
 }
 
+/* Tous les stickers se déplacent à la souris (voir stickers.js) */
+.sticker-saut,
+.deco-banniere,
+.bande-stickers img {
+  cursor: grab;              /* la main ouverte */
+  touch-action: none;        /* sur téléphone : déplacer sans faire défiler */
+}
+
+.bande-stickers img {
+  position: relative;        /* pour pouvoir passer devant les autres */
+}
+
+/* le sticker qu'on tient : main fermée, et il passe devant */
+.tenu {
+  z-index: 50;
+  cursor: grabbing;
+}
+
 /* le saut (classe ajoutée par le JS au clic) */
-.sticker-saut.saute {
+.saute {
   animation: saute 0.5s ease-out;
 }
 
@@ -938,13 +1365,17 @@ html {
   .chute { display: none; }
   .sticker-saut,
   .cd,
-  .sticker-saut.saute,
+  .saute,
   .clignote,
+  .coffre.ouvert .paillette,
+  .porte.tremble,
+  .zone-gateau.gagne .bravo,
   .paint-statut.nouveau,
   .maj-texte span {
     animation: none;
   }
   .maj-texte span { padding-left: 0; }
+  .coffre.ouvert .paillette { opacity: 1; }
   html { scroll-behavior: auto; }
 }
 
@@ -1015,6 +1446,12 @@ html {
   .deco-banniere,
   .sticker-saut {
     display: block;
+  }
+
+  /* la bande de stickers : sur plusieurs lignes, et on peut les sortir */
+  .bande-stickers {
+    flex-wrap: wrap;
+    overflow: visible;
   }
 }
 
