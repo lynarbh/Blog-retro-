@@ -47,17 +47,26 @@ tirage.addEventListener("click", () => {
 const feuille = document.querySelector("#feuille");
 const crayon = feuille.getContext("2d");
 
-// Le crayon : couleur, épaisseur, bouts arrondis
-crayon.strokeStyle = "#5a2a4a";
-crayon.lineWidth = 4;
-crayon.lineCap = "round";
+// La feuille s'agrandit en CSS pour remplir la case.
+// Quand toute la page est chargée (images comprises), je donne à son dessin
+// la même taille que ce qu'on voit à l'écran
+window.addEventListener("load", () => {
+  feuille.width = feuille.clientWidth;
+  feuille.height = feuille.clientHeight;
+
+  // Changer la taille remet le crayon à zéro : je le règle après
+  // Le crayon : couleur, épaisseur, bouts arrondis
+  crayon.strokeStyle = "#5a2a4a";
+  crayon.lineWidth = 3;
+  crayon.lineCap = "round";
+});
 
 // Est-ce que le visiteur est en train d'appuyer ?
 let dessine = false;
 
 // La position de la souris (ou du doigt) dans la feuille
 function position(e) {
-  // La feuille peut être affichée plus grande ou plus petite que 300 x 200 :
+  // Si la fenêtre a changé de taille depuis le chargement,
   // je remets la position à la bonne échelle
   const x = e.offsetX * feuille.width / feuille.clientWidth;
   const y = e.offsetY * feuille.height / feuille.clientHeight;
@@ -90,13 +99,35 @@ feuille.addEventListener("pointerleave", () => {
 });
 
 // ---------- Les couleurs ----------
+// Je retiens la dernière couleur choisie (pour la retrouver après la gomme)
+let couleurChoisie = "#5a2a4a";
+
 document.querySelectorAll(".palette button").forEach((bouton) => {
   bouton.addEventListener("click", () => {
     // Je change la couleur du crayon
-    crayon.strokeStyle = bouton.dataset.couleur;
+    couleurChoisie = bouton.dataset.couleur;
+    crayon.strokeStyle = couleurChoisie;
     // J'allume la couleur choisie (et j'éteins les autres)
     document.querySelectorAll(".palette button").forEach((b) => b.classList.remove("actif"));
     bouton.classList.add("actif");
+  });
+});
+
+// ---------- Les outils : crayon, pinceau, gomme ----------
+// data-taille = l'épaisseur du trait ; la gomme a en plus data-couleur (blanc)
+document.querySelectorAll(".outils button[data-taille]").forEach((outil) => {
+  outil.addEventListener("click", () => {
+    crayon.lineWidth = outil.dataset.taille;
+    if (outil.dataset.couleur) {
+      // la gomme : on dessine en blanc
+      crayon.strokeStyle = outil.dataset.couleur;
+    } else {
+      // crayon ou pinceau : on reprend la couleur choisie
+      crayon.strokeStyle = couleurChoisie;
+    }
+    // J'allume l'outil choisi (et j'éteins les autres)
+    document.querySelectorAll(".outils button").forEach((b) => b.classList.remove("actif"));
+    outil.classList.add("actif");
   });
 });
 

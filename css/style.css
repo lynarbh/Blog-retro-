@@ -1,5 +1,7 @@
 /* =========================================
-   Blog rétro — style y2k / fenêtres Windows roses
+   Blog rétro — style blog neocities des années 2000
+   Une grande fenêtre de navigateur, un carnet ligné au centre,
+   des onglets sur le côté et plein de stickers.
    Mobile first : d'abord le téléphone,
    puis on change la grille sur grand écran.
    ========================================= */
@@ -9,6 +11,9 @@
   --rose-clair: #ffe4f2;
   --rose: #ff8fc7;
   --rose-fonce: #e0459b;
+  --bleu-clair: #e6f6ff;
+  --bleu: #a9dcf7;
+  --bleu-fonce: #6fb6e0;
   --blanc: #ffffff;
   --texte: #5a2a4a;
 }
@@ -25,91 +30,623 @@ body {
   color: var(--texte);
   /* image de fond en mosaïque (changer 500px pour zoomer/dézoomer) */
   background: url("../assets/fond-fleurs.jpg") 0 0 / 500px fixed;
+  overflow-x: clip;                  /* les stickers qui dépassent ne créent pas de barre */
 }
 
-/* Le site au centre, avec des marges à gauche et à droite */
-.page {
-  max-width: 70rem;
-  margin: 0 auto;
-  padding: 1rem;
+/* Le défilement est doux quand on clique sur un onglet */
+html {
+  scroll-behavior: smooth;
 }
 
 /* =========================================
-   LE STYLE "FENÊTRE" (en-tête + toutes les cases)
+   LA GRANDE FENÊTRE DE NAVIGATEUR
    ========================================= */
-.entete,
-.case {
-  background: var(--rose-clair);
-  border: 2px solid var(--rose-fonce);
-  /* ombre dure sans flou = effet pixel */
-  box-shadow: 4px 4px 0 var(--rose-fonce);
-  padding: 1rem;
+.navigateur {
+  position: relative;
+  z-index: 1;
+  max-width: 78rem;
+  margin: 1rem auto;
+  background: rgba(230, 246, 255, 0.85);     /* bleu très clair, un peu transparent */
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 8px;
+  box-shadow: 0 0 0 4px var(--blanc), 6px 6px 0 4px var(--rose);
 }
 
-/* La barre de titre rose en haut de chaque fenêtre */
-.entete h1,
-.case h2 {
-  margin: -1rem -1rem 1rem;    /* colle la barre aux bords */
+/* La barre du haut : "blog-retro.html" + 3 ronds de couleur */
+.barre-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.2rem 0.8rem;
+  background: linear-gradient(var(--blanc), var(--bleu-clair));
+  border-bottom: 2px solid var(--bleu-fonce);
+  border-radius: 6px 6px 0 0;
+}
+
+.ronds i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-left: 0.3rem;
+  border-radius: 50%;
+  border: 1px solid var(--texte);
+}
+
+.ronds i:nth-child(1) { background: #9ff0b8; }
+.ronds i:nth-child(2) { background: #fff19a; }
+.ronds i:nth-child(3) { background: var(--rose); }
+
+/* ---------- Le bandeau avec le gros titre ---------- */
+.banniere {
+  position: relative;
+  padding: 1.5rem 1rem 1rem;
+  text-align: center;
+  background: url("../assets/fond-pois-dentelle.jpg") center / cover;
+  border-bottom: 2px solid var(--bleu-fonce);
+}
+
+/* le titre tout rond, rose avec un gros contour blanc */
+.banniere h1 {
+  margin: 0;
+  font-family: "Mochiy Pop One", "VT323", sans-serif;
+  font-size: clamp(2.2rem, 7vw, 4.5rem);
+  font-weight: normal;
+  color: var(--rose);
+  -webkit-text-stroke: 2px var(--rose-fonce);
+  paint-order: stroke fill;                    /* le contour passe derrière la couleur */
+  text-shadow: 4px 4px 0 var(--blanc), 6px 6px 0 var(--bleu-fonce);
+  letter-spacing: 0.05em;
+}
+
+.banniere p {
+  display: inline-block;
+  margin: 0.4rem 0 0;
+  padding: 0 0.6rem;
+  background: var(--blanc);
+  border: 2px solid var(--rose);
+  border-radius: 1rem;
+  font-size: 1.4rem;
+  color: var(--rose-fonce);
+}
+
+/* les deux stickers du bandeau */
+.deco-banniere {
+  display: none;              /* cachés sur téléphone */
+  position: absolute;
+  width: 6rem;
+  filter: drop-shadow(2px 2px 0 var(--blanc)) drop-shadow(2px 2px 0 var(--rose-fonce));
+}
+
+.deco-banniere.gauche { left: 3%; top: 1rem; rotate: -10deg; }
+.deco-banniere.droite { right: 3%; top: 0.8rem; rotate: 8deg; }
+
+/* =========================================
+   LE STYLE "FENÊTRE" (profil, musique, calendrier, films)
+   ========================================= */
+.fenetre {
+  background: var(--blanc);
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--bleu);
+  padding: 0.8rem;
+}
+
+/* La barre de titre rose en haut des fenêtres qui en ont une */
+.fenetre > h2 {
+  margin: -0.8rem -0.8rem 0.8rem;    /* colle la barre aux bords */
   padding: 0.2rem 0.5rem;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: normal;
   color: var(--blanc);
   background: linear-gradient(to right, var(--rose-fonce), var(--rose));
-  border-bottom: 2px solid var(--rose-fonce);
+  border-radius: 4px 4px 0 0;
 }
 
 /* Les 3 boutons _ □ X à droite de la barre */
-.entete h1::after,
-.case h2::after {
+.fenetre > h2::after {
   content: "_ □ X";
   float: right;
   background: var(--blanc);
   color: var(--texte);
-  border: 2px solid var(--rose-fonce);
+  border: 1px solid var(--rose-fonce);
   padding: 0 0.3rem;
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
-/* ---------- En-tête ---------- */
-.entete {
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-.entete h1 {
-  text-align: left;
-}
-
-.entete p {
-  margin: 0;
-  font-size: 1.6rem;
-  color: var(--rose-fonce);
-}
-
-/* ---------- La grille ---------- */
-/* Sur téléphone : une seule colonne */
-.grille {
-  display: grid;
-  gap: 1.2rem;
-}
-
-/* ---------- Images de fond dans certaines cases ---------- */
-.avatar {
-  background: url("../assets/fond-bulles.jpg") center / cover;
-}
-
-.musique,
-.films {
-  background: url("../assets/fond-pois-dentelle.jpg") center / cover;
-}
-
-/* Le texte "à venir" dans une petite boîte blanche pour rester lisible */
+/* Le texte "à venir" dans une petite boîte pour rester lisible */
 .a-venir {
   display: inline-block;
   background: var(--blanc);
-  border: 2px solid var(--rose);
+  border: 2px dashed var(--rose);
   padding: 0.2rem 0.5rem;
   margin: 0;
+}
+
+/* =========================================
+   LA GRILLE
+   ========================================= */
+/* Sur téléphone : une seule colonne */
+.grille {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* ---------- Colonne de gauche ---------- */
+.colonne-gauche {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* Le profil : une image + le texte à côté */
+.profil {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.profil img {
+  width: 4.5rem;
+  background: var(--rose-clair);
+  border: 2px solid var(--rose);
+  border-radius: 50%;
+  padding: 0.2rem;
+}
+
+.profil h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: normal;
+  color: var(--rose-fonce);
+}
+
+.profil p {
+  margin: 0;
+  line-height: 1;
+}
+
+/* ---------- Le boîtier de CD ---------- */
+.boitier-cd {
+  position: relative;
+  width: 8.5rem;
+  height: 8.5rem;
+  margin: 0.3rem 0 0.6rem auto;      /* poussé à droite : le CD sort par la gauche */
+  filter: drop-shadow(0 0 0.25rem gray);
+}
+
+/* le disque : un dégradé arc-en-ciel en rond, avec un trou au milieu */
+.cd {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  width: 7.8rem;
+  height: 7.8rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--blanc) 0 8%, #ccc 8% 10%, transparent 10% 30%, rgba(255, 255, 255, 0.6) 30% 32%, transparent 32%),
+    conic-gradient(#e6e6e6, #ffd1ea, #c9f0ff, #fff6b0, #d9ffe0, #e6e6e6, #ffd1ea, #c9f0ff, #e6e6e6);
+  border: 1px solid #bbb;
+  animation: tourne 5s linear infinite;
+  transition: left 0.5s ease;
+}
+
+/* au survol du boîtier, le CD sort vers la gauche */
+.boitier-cd:hover .cd {
+  left: -4.5rem;
+}
+
+@keyframes tourne {
+  to { rotate: 360deg; }
+}
+
+/* la pochette : une tranche noire à gauche + un reflet en plastique */
+.pochette {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rose-clair);
+  border: 2px solid #999;
+  border-left: 0.6rem solid #222;    /* la tranche du boîtier */
+}
+
+.pochette img {
+  width: 80%;
+}
+
+/* le reflet brillant du plastique, par-dessus l'image */
+.pochette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15) 40%, rgba(255, 255, 255, 0) 41%, rgba(255, 255, 255, 0.4));
+}
+
+/* Le petit lecteur de musique */
+.musique p {
+  margin: 0 0 0.3rem;
+}
+
+.titre-chanson {
+  background: var(--bleu-clair);
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 1rem;
+  padding: 0 0.6rem;
+}
+
+.commandes {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--rose-fonce);
+}
+
+/* la barre de progression rose */
+.commandes .barre {
+  flex-grow: 1;
+  height: 0.4rem;
+  background: var(--rose-clair);
+  border-radius: 1rem;
+}
+
+.commandes .barre span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--rose);
+  border-radius: 1rem;
+}
+
+.duree {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+}
+
+/* ---------- Calendrier (cases roses, comme une page d'agenda) ---------- */
+.calendrier table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;      /* petit espace blanc entre les cases */
+  text-align: center;
+}
+
+/* le titre "5 Décembre 2026" dans un bandeau rose */
+.calendrier caption {
+  background: var(--rose);
+  color: var(--blanc);
+  padding: 0.1rem;
+  border-radius: 4px 4px 0 0;
+}
+
+/* Lu Ma Me... */
+.calendrier th {
+  color: var(--rose-fonce);
+  font-weight: normal;
+}
+
+/* les jours : cases rose clair */
+.calendrier td {
+  background: var(--rose-clair);
+  padding: 0;
+  height: 1.8rem;
+  position: relative;       /* repère pour le bouton qui remplit la case */
+}
+
+/* les cases vides avant le 1er restent blanches */
+.calendrier td:empty {
+  background: none;
+}
+
+/* chaque jour est un bouton qui remplit toute sa case */
+.calendrier td button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.calendrier td button:hover {
+  background: var(--rose);
+  color: var(--blanc);
+}
+
+/* aujourd'hui : en rose foncé, et entouré (pas seulement la couleur) */
+.calendrier td.aujourdhui {
+  background: var(--rose-fonce);
+  color: var(--blanc);
+  outline: 2px solid var(--texte);
+}
+
+/* le jour cliqué (classe ajoutée par le JS) : entouré en pointillés */
+.calendrier td button.choisi {
+  background: var(--rose);
+  color: var(--blanc);
+  outline: 2px dashed var(--rose-fonce);
+}
+
+/* le message "Tu as choisi le..." */
+#choix {
+  margin: 0.4rem 0 0;
+  color: var(--rose-fonce);
+}
+
+/* =========================================
+   LE CARNET (au centre)
+   ========================================= */
+.carnet {
+  background: var(--blanc);
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 6px;
+  box-shadow: 3px 3px 0 var(--bleu);
+  padding: 0.6rem;
+  min-width: 0;          /* évite que le carnet élargisse la grille */
+}
+
+/* La bande de stickers en haut */
+.bande-stickers {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  overflow-x: auto;      /* sur petit écran on peut la faire défiler */
+  padding-bottom: 0.3rem;
+}
+
+/* l'étiquette rose "Stickers" */
+.etiquette {
+  flex-shrink: 0;
+  padding: 0 0.6rem;
+  background: var(--rose);
+  color: var(--blanc);
+  border: 2px solid var(--rose-fonce);
+  border-radius: 4px;
+  font-size: 1.3rem;
+}
+
+.bande-stickers img {
+  height: 2.4rem;
+  transition: transform 0.2s;
+}
+
+/* au survol, le sticker grossit un peu */
+.bande-stickers img:hover {
+  transform: scale(1.3) rotate(-8deg);
+}
+
+/* Les pages : papier ligné bleu, avec une bordure rose en pointillés */
+.pages {
+  border: 3px dotted var(--rose);
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  /* les lignes du cahier : une ligne bleue tous les 1.6rem */
+  background:
+    repeating-linear-gradient(transparent 0 calc(1.6rem - 1px), var(--bleu) calc(1.6rem - 1px) 1.6rem),
+    var(--blanc);
+  line-height: 1.6rem;
+}
+
+.page-carnet {
+  padding-bottom: 1.6rem;
+}
+
+/* le titre de chaque page */
+.page-carnet h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.6rem;
+  font-size: 1.5rem;
+  font-weight: normal;
+  color: var(--rose-fonce);
+  border-bottom: 2px dashed var(--rose);
+}
+
+.page-carnet h2 img {
+  height: 1.6rem;
+}
+
+/* "À propos" : une image + le texte */
+.a-propos {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.a-propos img {
+  width: 9rem;
+  flex-shrink: 0;
+}
+
+.a-propos p {
+  margin: 0;
+}
+
+/* la liste avec des petits boutons en guise de puces */
+.liste-puces {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste-puces li {
+  padding-left: 1.8rem;
+  background: url("../assets/deco/bouton-coeur.png") left center / 1.3rem no-repeat;
+}
+
+/* ---------- La zone avatar ---------- */
+.zone-avatar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-height: 14rem;
+  padding: 0.8rem;
+  background: url("../assets/fond-bulles.jpg") center / cover;
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 6px;
+}
+
+.zone-avatar img {
+  width: 5rem;
+}
+
+/* une rangée de stickers sous "jeux" */
+.rangee-stickers {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.rangee-stickers img {
+  height: 4rem;
+}
+
+/* =========================================
+   LE PAINT (mini-jeu dessin)
+   ========================================= */
+.paint {
+  background: #d4e9f7;                 /* le bleu-gris des vieux logiciels */
+  border: 2px solid var(--bleu-fonce);
+  box-shadow: 3px 3px 0 var(--rose);
+  line-height: normal;
+}
+
+/* la barre de titre du logiciel */
+.paint-titre {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0.1rem 0.4rem;
+  background: linear-gradient(to right, var(--rose-fonce), var(--rose));
+  color: var(--blanc);
+}
+
+.paint-titre span {
+  background: var(--blanc);
+  color: var(--texte);
+  padding: 0 0.3rem;
+}
+
+/* la ligne des menus */
+.paint-menu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.8rem;
+  padding: 0.1rem 0.4rem;
+  border-bottom: 1px solid var(--bleu-fonce);
+}
+
+/* le bouton du tirage, poussé à droite */
+#tirage {
+  margin-left: auto;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--blanc);
+  background: var(--rose-fonce);
+  border: 2px outset var(--rose);
+  padding: 0 0.6rem;
+  cursor: pointer;
+}
+
+#tirage:hover {
+  border-style: inset;
+}
+
+/* les outils à gauche + la feuille */
+.paint-corps {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.4rem;
+}
+
+.outils {
+  display: grid;
+  grid-template-columns: 1fr 1fr;    /* deux colonnes de boutons, comme dans Paint */
+  align-content: start;
+  gap: 2px;
+}
+
+.outils button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  font-size: 1rem;
+  background: var(--blanc);
+  border: 2px outset var(--bleu);
+  cursor: pointer;
+}
+
+/* l'outil choisi (classe ajoutée par le JS) a l'air enfoncé */
+.outils button.actif {
+  background: var(--rose-clair);
+  border-style: inset;
+}
+
+/* la feuille blanche, creusée comme dans Paint */
+#feuille {
+  display: block;
+  flex-grow: 1;
+  min-width: 0;
+  height: 16rem;
+  background: var(--blanc);
+  border: 2px inset var(--bleu-fonce);
+  cursor: crosshair;
+  touch-action: none;      /* sur téléphone : dessiner sans faire défiler la page */
+}
+
+/* les petites cases de couleur en bas, sur 2 lignes comme dans Paint */
+.palette {
+  display: grid;
+  grid-template-columns: repeat(7, 1.5rem);
+  gap: 2px;
+  padding: 0 0.4rem 0.4rem;
+}
+
+.palette button {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 2px inset var(--bleu);
+  cursor: pointer;
+}
+
+/* la couleur choisie (classe ajoutée par le JS) */
+.palette button.actif {
+  outline: 2px solid var(--rose-fonce);
+  outline-offset: 1px;
+}
+
+/* la barre d'état en bas, où s'écrit le thème */
+.paint-statut {
+  margin: 0;
+  padding: 0.1rem 0.4rem;
+  border-top: 1px solid var(--bleu-fonce);
+  min-height: 1.6em;
+}
+
+/* le thème arrive en grossissant (moins d'une seconde) */
+.paint-statut.nouveau {
+  animation: arrive 0.4s ease-out;
+  color: var(--rose-fonce);
+}
+
+@keyframes arrive {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* =========================================
+   LES FILMS (fenêtre de droite)
+   ========================================= */
+.films {
+  background: url("../assets/fond-pois-dentelle.jpg") center / cover;
 }
 
 /* ---------- Boutons filtres des films ---------- */
@@ -189,6 +726,12 @@ body {
   padding: 0.5rem;
   box-shadow: 3px 3px 0 var(--rose-fonce);
   font-family: "Oswald", sans-serif;
+  transition: transform 0.2s;
+}
+
+/* au survol, l'affiche se penche un peu */
+.carte:hover {
+  transform: rotate(-2deg) scale(1.03);
 }
 
 /* l'image en carré en haut de l'affiche */
@@ -239,101 +782,244 @@ body {
   margin-right: 0.4rem;
 }
 
-/* ---------- Mini-jeu dessin (style Paint rose) ---------- */
-/* les boutons "Que dessiner ?" et "Tout effacer" : en relief, comme les filtres */
-#tirage,
-#effacer {
-  font-family: inherit;
-  font-size: 1.2rem;
-  color: var(--texte);
-  background: var(--blanc);
-  border: 2px outset var(--rose);
-  padding: 0.2rem 0.8rem;
-  cursor: pointer;
-}
-
-#tirage {
-  background: var(--rose-fonce);
-  color: var(--blanc);
-}
-
-#tirage:hover,
-#effacer:hover {
-  border-style: inset;
-}
-
-/* le thème tiré, dans une petite boîte blanche */
-#theme {
-  background: var(--blanc);
-  border: 2px inset var(--rose);
-  padding: 0.2rem 0.5rem;
-  margin: 0.6rem 0;
-  min-height: 1.6em;
-  color: var(--rose-fonce);
-}
-
-/* le thème arrive en grossissant (moins d'une seconde) */
-#theme.nouveau {
-  animation: arrive 0.4s ease-out;
-}
-
-@keyframes arrive {
-  from { transform: scale(0.6); opacity: 0; }
-  to   { transform: scale(1);   opacity: 1; }
-}
-
-/* pas d'animation pour ceux qui l'ont désactivée */
-@media (prefers-reduced-motion: reduce) {
-  #theme.nouveau { animation: none; }
-}
-
-/* la feuille blanche, creusée comme dans Paint */
-#feuille {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;    /* même proportion que width="300" height="200" */
-  background: var(--blanc);
-  border: 3px inset var(--rose);
-  cursor: crosshair;
-  touch-action: none;      /* sur téléphone : dessiner sans faire défiler la page */
-}
-
-/* les petites cases de couleur en bas */
-.palette {
+/* =========================================
+   LES ONGLETS
+   ========================================= */
+/* Sur téléphone : une rangée d'onglets */
+.onglets {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
-  margin: 0.6rem 0;
+  order: -1;                 /* sur téléphone, les onglets passent en premier */
 }
 
-.palette button {
-  width: 1.8rem;
-  height: 1.8rem;
-  border: 2px outset var(--rose);
+.onglets a {
+  padding: 0.2rem 0.8rem;
+  background: var(--blanc);
+  color: var(--rose-fonce);
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 6px;
+  text-decoration: underline;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.onglets a:hover,
+.onglets a:focus-visible {
+  background: var(--rose-clair);
+}
+
+/* =========================================
+   LE BANDEAU "DERNIÈRE MISE À JOUR"
+   ========================================= */
+.maj {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 1rem 1rem;
+  padding: 0.1rem 0.6rem;
+  background: var(--blanc);
+  border: 2px solid var(--bleu-fonce);
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.maj-titre {
+  flex-shrink: 0;
+  color: var(--rose-fonce);
+}
+
+.maj-texte {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  flex-grow: 1;
+}
+
+/* le texte glisse de droite à gauche, en boucle */
+.maj-texte span {
+  display: inline-block;
+  padding-left: 100%;
+  animation: defile 18s linear infinite;
+}
+
+@keyframes defile {
+  to { transform: translateX(-100%); }
+}
+
+/* =========================================
+   LES PETITES ANIMATIONS
+   ========================================= */
+
+/* 1. "NOUVEAU !" qui clignote */
+.clignote {
+  color: var(--rose-fonce);
+  animation: clignote 1s steps(1) infinite;
+}
+
+@keyframes clignote {
+  50% { color: var(--bleu-fonce); }
+}
+
+/* 2. Les cœurs et étoiles qui tombent */
+.chute {
+  position: fixed;
+  inset: 0;
+  z-index: 0;                /* derrière la fenêtre */
+  pointer-events: none;      /* on ne peut pas cliquer dessus */
+  overflow: hidden;
+}
+
+.chute span {
+  position: absolute;
+  top: -10%;
+  color: var(--blanc);
+  font-size: 1.6rem;
+  text-shadow: 0 0 4px var(--rose-fonce);
+  /* deux animations : tomber + se balancer */
+  animation: tombe 12s linear infinite, balance 3s ease-in-out infinite;
+}
+
+/* chaque élément a sa place et son moment */
+.chute span:nth-child(1)  { left: 2%;  animation-delay: 0s, 0s; }
+.chute span:nth-child(2)  { left: 12%; animation-delay: 4s, 1s; }
+.chute span:nth-child(3)  { left: 22%; animation-delay: 8s, 0.5s; }
+.chute span:nth-child(4)  { left: 34%; animation-delay: 2s, 1.5s; }
+.chute span:nth-child(5)  { left: 46%; animation-delay: 6s, 0.2s; }
+.chute span:nth-child(6)  { left: 58%; animation-delay: 10s, 1.2s; }
+.chute span:nth-child(7)  { left: 70%; animation-delay: 1s, 0.8s; }
+.chute span:nth-child(8)  { left: 80%; animation-delay: 5s, 0.3s; }
+.chute span:nth-child(9)  { left: 90%; animation-delay: 9s, 1.7s; }
+.chute span:nth-child(10) { left: 97%; animation-delay: 3s, 0.6s; }
+
+@keyframes tombe {
+  to { top: 105%; }
+}
+
+@keyframes balance {
+  50% { transform: translateX(40px) rotate(20deg); }
+}
+
+/* 3. Les stickers autour de la fenêtre : ils flottent et sautent au clic */
+.sticker-saut {
+  display: none;             /* cachés sur téléphone */
+  position: absolute;
+  z-index: 3;
   cursor: pointer;
+  filter: drop-shadow(3px 3px 0 var(--blanc)) drop-shadow(2px 2px 0 var(--rose-fonce));
 }
 
-/* la couleur choisie (classe ajoutée par le JS) */
-.palette button.actif {
-  border: 3px solid var(--rose-fonce);
-  outline: 2px solid var(--blanc);
+#sticker-soda      { width: 6rem; right: 0.5%; top: 44rem; }
+#sticker-dango     { width: 3.5rem; left: 1.5%; top: 38rem; }
+#sticker-telephone { width: 7rem; left: 1%;   top: 10rem; }
+#sticker-kitty     { width: 5rem; right: 1%;  top: 7rem; }
+
+/* flotte doucement de haut en bas */
+.flotte {
+  animation: flotte 3s ease-in-out infinite;
 }
 
-/* ---------- Grand écran (ordinateur) ---------- */
+#sticker-dango,
+#sticker-kitty {
+  animation-delay: 1.5s;     /* pas tous en même temps */
+}
+
+@keyframes flotte {
+  50% { translate: 0 -10px; }
+}
+
+/* le saut (classe ajoutée par le JS au clic) */
+.sticker-saut.saute {
+  animation: saute 0.5s ease-out;
+}
+
+@keyframes saute {
+  30% { translate: 0 -40px; rotate: -10deg; }
+  60% { translate: 0 0; rotate: 6deg; }
+  80% { translate: 0 -10px; }
+}
+
+/* Pas d'animation pour ceux qui l'ont désactivée */
+@media (prefers-reduced-motion: reduce) {
+  .chute { display: none; }
+  .flotte,
+  .cd,
+  .sticker-saut.saute,
+  .clignote,
+  .paint-statut.nouveau,
+  .maj-texte span {
+    animation: none;
+  }
+  .maj-texte span { padding-left: 0; }
+  html { scroll-behavior: auto; }
+}
+
+/* =========================================
+   GRAND ÉCRAN (ordinateur)
+   ========================================= */
 @media (min-width: 900px) {
   .grille {
-    /* 3 colonnes : petite | grande | films */
-    grid-template-columns: 1fr 1.6fr 1.4fr;
-    /* on "dessine" où va chaque case */
-    grid-template-areas:
-      "musique avatar films"
-      "dessin  avatar films"
-      "jeux    jeux   films";
+    /* 4 colonnes : gauche | carnet | films | onglets */
+    grid-template-columns: 15rem minmax(0, 1fr) 22rem auto;
+    grid-template-areas: "gauche carnet films onglets";
+    align-items: start;
+    padding-right: 0;
   }
 
-  .musique { grid-area: musique; }
-  .avatar  { grid-area: avatar; min-height: 30rem; }
-  .dessin  { grid-area: dessin; }
-  .jeux    { grid-area: jeux; }
-  .films   { grid-area: films; }
+  .colonne-gauche { grid-area: gauche; }
+  .carnet         { grid-area: carnet; }
+  .films          { grid-area: films; }
+  .onglets        { grid-area: onglets; }
+
+  /* le carnet et les films défilent à l'intérieur, comme sur les vieux blogs */
+  .carnet,
+  .films {
+    height: 40rem;
+  }
+
+  .carnet {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pages {
+    flex-grow: 1;
+    overflow-y: auto;
+  }
+
+  .films {
+    overflow-y: auto;
+  }
+
+  /* les onglets deviennent verticaux, collés au bord droit */
+  .onglets {
+    flex-direction: column;
+    gap: 0.4rem;
+    order: 0;
+    padding-top: 1rem;
+  }
+
+  .onglets a {
+    writing-mode: vertical-rl;       /* le texte se lit de haut en bas */
+    padding: 1rem 0.3rem;
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+  }
+
+  /* au survol, l'onglet sort un peu */
+  .onglets a:hover,
+  .onglets a:focus-visible {
+    transform: translateX(6px);
+  }
+
+  /* les stickers apparaissent */
+  .deco-banniere,
+  .sticker-saut {
+    display: block;
+  }
+}
+
+/* Une barre de défilement rose (navigateurs qui le permettent) */
+.pages,
+.films {
+  scrollbar-color: var(--rose) var(--rose-clair);
 }

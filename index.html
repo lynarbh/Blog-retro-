@@ -4,66 +4,211 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog rétro</title>
-  <!-- polices Google Fonts : VT323 (pixel) et Oswald (cartes films) -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Oswald:wght@300;700&display=swap">
+  <!-- polices Google Fonts : VT323 (pixel), Oswald (cartes films), Mochiy Pop One (gros titre tout rond) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Oswald:wght@300;700&family=Mochiy+Pop+One&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="page">
 
-    <header class="entete">
-      <h1>~ Blog rétro ~</h1>
+  <!-- Petits cœurs et étoiles qui tombent doucement (pure déco, cachés au lecteur d'écran) -->
+  <div class="chute" aria-hidden="true">
+    <span>♡</span><span>✿</span><span>★</span><span>♡</span><span>✿</span>
+    <span>★</span><span>♡</span><span>✿</span><span>★</span><span>♡</span>
+  </div>
+
+  <!-- Stickers posés autour de la fenêtre : on peut cliquer dessus, ils sautent ! -->
+  <img class="sticker-saut flotte" id="sticker-soda" src="assets/deco/soda-melon.png" alt="">
+  <img class="sticker-saut flotte" id="sticker-dango" src="assets/deco/dango.png" alt="">
+  <img class="sticker-saut flotte" id="sticker-telephone" src="assets/deco/telephone.png" alt="">
+  <img class="sticker-saut flotte" id="sticker-kitty" src="assets/deco/coeur-rouge.png" alt="">
+
+  <!-- ========== LA GRANDE FENÊTRE DE NAVIGATEUR ========== -->
+  <div class="navigateur">
+
+    <!-- La barre du haut, comme un vieux navigateur -->
+    <div class="barre-nav" aria-hidden="true">
+      <span>blog-retro.html</span>
+      <span class="ronds"><i></i><i></i><i></i></span>
+    </div>
+
+    <!-- Le bandeau avec le gros titre -->
+    <header class="banniere">
+      <h1>Blog rétro</h1>
       <p>bienvenue dans les années 2000 ♡</p>
+      <img class="deco-banniere gauche" src="assets/deco/abeille.png" alt="">
+      <img class="deco-banniere droite" src="assets/deco/pompompurin.png" alt="">
     </header>
 
-    <main class="grille">
+    <div class="grille">
 
-      <!-- 1. Musique -->
-      <section class="case musique">
-        <h2>♫ Musique</h2>
-        <p class="a-venir">(lecteur à venir)</p>
-      </section>
+      <!-- ========== COLONNE DE GAUCHE ========== -->
+      <aside class="colonne-gauche">
 
-      <!-- 2. Habillage (la plus grande case) -->
-      <section class="case avatar">
-        <h2>★ Habille ton avatar</h2>
-        <p class="a-venir">(avatar + accessoires à venir)</p>
-      </section>
+        <!-- Le profil -->
+        <section class="fenetre profil">
+          <img src="assets/deco/bebe-fraise.png" alt="">
+          <div>
+            <h2>Lyna &amp; Sophia</h2>
+            <p>Humeur du jour :<br>nostalgique ♡</p>
+          </div>
+        </section>
 
-      <!-- 3. Dessin -->
-      <section class="case dessin">
-        <h2>✎ Dessine</h2>
+        <!-- 1. Musique : un petit lecteur (encore décoratif) -->
+        <section class="fenetre musique">
+          <!-- Le boîtier de CD : au survol, le disque sort en tournant
+               (idée reprise du layout "cd case" de Valentine sur SpaceHey, refait en CSS) -->
+          <div class="boitier-cd">
+            <div class="cd" aria-hidden="true"></div>
+            <div class="pochette">
+              <img src="assets/deco/kitty-fraise.png" alt="">
+            </div>
+          </div>
+          <p class="titre-chanson">♫ playlist rétro</p>
+          <p class="commandes" aria-hidden="true">◀◀ ▶ ▶▶ <span class="barre"><span></span></span></p>
+          <p class="duree" aria-hidden="true"><span>0:00</span><span>3:50</span></p>
+          <p class="a-venir">(lecteur à venir)</p>
+        </section>
 
-        <!-- Le tirage : un thème de dessin au hasard -->
-        <button type="button" id="tirage">Que dessiner ?</button>
-        <!-- Le thème tiré est lu à voix haute à chaque changement -->
-        <p id="theme" aria-live="polite">Touche le bouton pour avoir un thème ♡</p>
+        <!-- 3 bis. Calendrier -->
+        <section class="fenetre calendrier">
+          <table>
+            <!-- le mois et l'année, écrits par le JavaScript -->
+            <caption id="mois"></caption>
+            <thead>
+              <tr>
+                <th>Lu</th><th>Ma</th><th>Me</th><th>Je</th><th>Ve</th><th>Sa</th><th>Di</th>
+              </tr>
+            </thead>
+            <!-- les jours, fabriqués par le JavaScript -->
+            <tbody id="jours"></tbody>
+          </table>
+          <!-- Le jour cliqué, annoncé au lecteur d'écran -->
+          <p id="choix" aria-live="polite">Clique sur un jour ♡</p>
+        </section>
 
-        <!-- La feuille blanche -->
-        <canvas id="feuille" width="300" height="200" aria-label="Zone de dessin"></canvas>
+      </aside>
 
-        <!-- Les couleurs : data-couleur est ce que lit le JavaScript -->
-        <div class="palette">
-          <button type="button" data-couleur="#5a2a4a" style="background:#5a2a4a" aria-label="Prune"></button>
-          <button type="button" data-couleur="#ff8fc7" style="background:#ff8fc7" aria-label="Rose"></button>
-          <button type="button" data-couleur="#c9a7f5" style="background:#c9a7f5" aria-label="Lilas"></button>
-          <button type="button" data-couleur="#8fd3ff" style="background:#8fd3ff" aria-label="Bleu ciel"></button>
-          <button type="button" data-couleur="#9ff0b8" style="background:#9ff0b8" aria-label="Vert menthe"></button>
-          <button type="button" data-couleur="#fff19a" style="background:#fff19a" aria-label="Jaune"></button>
-          <button type="button" data-couleur="#ffffff" style="background:#ffffff" aria-label="Gomme (blanc)"></button>
+      <!-- ========== LE CARNET (au centre, il défile) ========== -->
+      <main class="carnet">
+
+        <!-- La bande de stickers en haut, comme des "blinkies" -->
+        <div class="bande-stickers">
+          <span class="etiquette">Stickers</span>
+          <img src="assets/deco/glace.png" alt="">
+          <img src="assets/deco/rilakkuma.png" alt="">
+          <img src="assets/deco/bonhomme.png" alt="">
+          <img src="assets/deco/pomme.png" alt="">
+          <img src="assets/deco/flan.png" alt="">
+          <img src="assets/deco/lait-banane.png" alt="">
+          <img src="assets/deco/poisson.png" alt="">
+          <img src="assets/deco/bouton-trefle.png" alt="">
+          <img src="assets/deco/bouton-bleu.png" alt="">
+          <img src="assets/deco/bouton-fleur.png" alt="">
         </div>
 
-        <button type="button" id="effacer">Tout effacer</button>
-      </section>
+        <!-- Les pages du carnet (papier ligné) -->
+        <div class="pages">
 
-      <!-- 4. Jeux -->
-      <section class="case jeux">
-        <h2>♥ Jeux</h2>
-        <p class="a-venir">(carrousel à venir)</p>
-      </section>
+          <!-- Accueil -->
+          <section class="page-carnet" id="accueil">
+            <h2>à propos <img src="assets/deco/flan.png" alt=""></h2>
+            <div class="a-propos">
+              <img src="assets/deco/chatons.png" alt="">
+              <p>
+                Coucou ! Bienvenue sur notre blog ♡ On vous fait plonger dans les
+                années 2000 : musique, mode, dessin, jeux et films, le tout sur
+                une seule page. Ici, c'est la surcharge visuelle assumée
+                <span class="clignote">NOUVEAU !</span>
+              </p>
+            </div>
+            <ul class="liste-puces">
+              <li>écouter la playlist rétro</li>
+              <li>habiller ton avatar</li>
+              <li>dessiner sur notre Paint</li>
+              <li>jouer à des petits jeux</li>
+              <li>trouver un film à regarder ce soir</li>
+            </ul>
+          </section>
 
-      <!-- 5. Films (colonne sur le côté) -->
-      <aside class="case films">
+          <!-- 3. Dessin : une fenêtre façon Paint -->
+          <section class="page-carnet" id="coin-dessin">
+            <h2>dessine ✎</h2>
+
+            <div class="paint">
+              <!-- barre de titre -->
+              <p class="paint-titre">sans titre - Paint <span aria-hidden="true">_ □ X</span></p>
+
+              <!-- les menus (pour le style) + le bouton du tirage -->
+              <div class="paint-menu">
+                <span aria-hidden="true"><u>F</u>ichier</span>
+                <span aria-hidden="true"><u>É</u>dition</span>
+                <span aria-hidden="true"><u>A</u>ffichage</span>
+                <span aria-hidden="true"><u>C</u>ouleurs</span>
+                <!-- Le tirage : un thème de dessin au hasard -->
+                <button type="button" id="tirage">✦ Que dessiner ?</button>
+              </div>
+
+              <div class="paint-corps">
+                <!-- la boîte à outils : data-taille = l'épaisseur du trait -->
+                <div class="outils">
+                  <button type="button" data-taille="3" class="actif" aria-label="Crayon fin">✏️</button>
+                  <button type="button" data-taille="10" aria-label="Gros pinceau">🖌️</button>
+                  <button type="button" data-taille="20" data-couleur="#ffffff" aria-label="Gomme">🧽</button>
+                  <button type="button" id="effacer" aria-label="Tout effacer">🗑️</button>
+                </div>
+
+                <!-- La feuille blanche -->
+                <canvas id="feuille" width="300" height="200" aria-label="Zone de dessin"></canvas>
+              </div>
+
+              <!-- Les couleurs : data-couleur est ce que lit le JavaScript -->
+              <div class="palette">
+                <button type="button" data-couleur="#5a2a4a" style="background:#5a2a4a" aria-label="Prune" class="actif"></button>
+                <button type="button" data-couleur="#e0459b" style="background:#e0459b" aria-label="Fuchsia"></button>
+                <button type="button" data-couleur="#ff8fc7" style="background:#ff8fc7" aria-label="Rose"></button>
+                <button type="button" data-couleur="#ffc4e1" style="background:#ffc4e1" aria-label="Rose pâle"></button>
+                <button type="button" data-couleur="#e8534a" style="background:#e8534a" aria-label="Rouge fraise"></button>
+                <button type="button" data-couleur="#ffb070" style="background:#ffb070" aria-label="Pêche"></button>
+                <button type="button" data-couleur="#fff19a" style="background:#fff19a" aria-label="Jaune"></button>
+                <button type="button" data-couleur="#9ff0b8" style="background:#9ff0b8" aria-label="Vert menthe"></button>
+                <button type="button" data-couleur="#6cc36f" style="background:#6cc36f" aria-label="Vert pomme"></button>
+                <button type="button" data-couleur="#8fd3ff" style="background:#8fd3ff" aria-label="Bleu ciel"></button>
+                <button type="button" data-couleur="#4a8fd6" style="background:#4a8fd6" aria-label="Bleu"></button>
+                <button type="button" data-couleur="#c9a7f5" style="background:#c9a7f5" aria-label="Lilas"></button>
+                <button type="button" data-couleur="#8a5a3c" style="background:#8a5a3c" aria-label="Chocolat"></button>
+                <button type="button" data-couleur="#111111" style="background:#111111" aria-label="Noir"></button>
+              </div>
+
+              <!-- La barre d'état en bas : le thème tiré y est écrit (et lu à voix haute) -->
+              <p class="paint-statut" id="theme" aria-live="polite">Clique sur « Que dessiner ? » pour avoir un thème ♡</p>
+            </div>
+          </section>
+
+          <!-- 2. Habillage -->
+          <section class="page-carnet" id="coin-avatar">
+            <h2>habille ton avatar ★</h2>
+            <div class="zone-avatar">
+              <p class="a-venir">(avatar + accessoires à venir)</p>
+              <img src="assets/deco/noeud-vert.png" alt="">
+            </div>
+          </section>
+
+          <!-- 4. Jeux -->
+          <section class="page-carnet" id="coin-jeux">
+            <h2>jeux ♥</h2>
+            <p class="a-venir">(carrousel à venir)</p>
+            <div class="rangee-stickers">
+              <img src="assets/deco/tamagotchi.png" alt="">
+              <img src="assets/deco/toast-lapin.png" alt="">
+              <img src="assets/deco/pingouin.png" alt="">
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- ========== 5. FILMS (fenêtre qui défile, à droite) ========== -->
+      <aside class="fenetre films" id="coin-films">
         <h2>✿ Films &amp; séries</h2>
 
         <!-- boutons pour filtrer par genre ou par type -->
@@ -96,7 +241,22 @@
         <ul id="programme"></ul>
       </aside>
 
-    </main>
+      <!-- ========== LES ONGLETS (sur le bord droit) ========== -->
+      <nav class="onglets" aria-label="Rubriques">
+        <a href="#accueil">accueil</a>
+        <a href="#coin-dessin">dessin</a>
+        <a href="#coin-avatar">avatar</a>
+        <a href="#coin-jeux">jeux</a>
+        <a href="#coin-films">films</a>
+      </nav>
+
+    </div>
+
+    <!-- Le bandeau qui défile en bas -->
+    <div class="maj">
+      <span class="maj-titre">DERNIÈRE MISE À JOUR</span>
+      <p class="maj-texte"><span>♡ nouveau : le mini-jeu dessin et le calendrier sont en ligne ! ✿ bientôt : la playlist et l'avatar ★</span></p>
+    </div>
 
   </div>
 
@@ -104,5 +264,7 @@
   <script src="data/evenements.js"></script>
   <script src="js/main.js"></script>
   <script src="js/dessin.js"></script>
+  <script src="js/calendrier.js"></script>
+  <script src="js/stickers.js"></script>
 </body>
 </html>
