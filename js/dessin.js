@@ -36,11 +36,14 @@ tirage.addEventListener("click", () => {
   }
   dernier = i;
 
-  // J'affiche le thème (l'animation CSS se rejoue grâce à la classe)
+  // J'affiche le thème, et la classe "nouveau" lance l'animation du CSS
   theme.textContent = "✎ Dessine : " + themes[i] + " !";
-  theme.classList.remove("nouveau");
-  void theme.offsetWidth; // petite astuce pour relancer l'animation
   theme.classList.add("nouveau");
+});
+
+// Quand l'animation est finie, j'enlève la classe (pour la rejouer au prochain tirage)
+theme.addEventListener("animationend", () => {
+  theme.classList.remove("nouveau");
 });
 
 // ---------- La feuille de dessin ----------
@@ -64,28 +67,19 @@ window.addEventListener("load", () => {
 // Est-ce que le visiteur est en train d'appuyer ?
 let dessine = false;
 
-// La position de la souris (ou du doigt) dans la feuille
-function position(e) {
-  // Si la fenêtre a changé de taille depuis le chargement,
-  // je remets la position à la bonne échelle
-  const x = e.offsetX * feuille.width / feuille.clientWidth;
-  const y = e.offsetY * feuille.height / feuille.clientHeight;
-  return { x: x, y: y };
-}
+// e.offsetX et e.offsetY = la position de la souris (ou du doigt) dans la feuille
 
 // J'appuie : je pose le crayon
 feuille.addEventListener("pointerdown", (e) => {
   dessine = true;
-  const p = position(e);
   crayon.beginPath();
-  crayon.moveTo(p.x, p.y);
+  crayon.moveTo(e.offsetX, e.offsetY);
 });
 
 // Je bouge : si j'appuie, je trace un trait
 feuille.addEventListener("pointermove", (e) => {
   if (dessine) {
-    const p = position(e);
-    crayon.lineTo(p.x, p.y);
+    crayon.lineTo(e.offsetX, e.offsetY);
     crayon.stroke();
   }
 });
@@ -115,7 +109,7 @@ document.querySelectorAll(".palette button").forEach((bouton) => {
 
 // ---------- Les outils : crayon, pinceau, gomme ----------
 // data-taille = l'épaisseur du trait ; la gomme a en plus data-couleur (blanc)
-document.querySelectorAll(".outils button[data-taille]").forEach((outil) => {
+document.querySelectorAll(".outil").forEach((outil) => {
   outil.addEventListener("click", () => {
     crayon.lineWidth = outil.dataset.taille;
     if (outil.dataset.couleur) {

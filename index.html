@@ -17,10 +17,10 @@
   </div>
 
   <!-- Stickers posés autour de la fenêtre : on peut cliquer dessus, ils sautent ! -->
-  <img class="sticker-saut flotte" id="sticker-soda" src="assets/deco/soda-melon.png" alt="">
-  <img class="sticker-saut flotte" id="sticker-dango" src="assets/deco/dango.png" alt="">
-  <img class="sticker-saut flotte" id="sticker-telephone" src="assets/deco/telephone.png" alt="">
-  <img class="sticker-saut flotte" id="sticker-kitty" src="assets/deco/coeur-rouge.png" alt="">
+  <img class="sticker-saut" id="sticker-soda" src="assets/deco/soda-melon.png" alt="">
+  <img class="sticker-saut" id="sticker-dango" src="assets/deco/dango.png" alt="">
+  <img class="sticker-saut" id="sticker-telephone" src="assets/deco/telephone.png" alt="">
+  <img class="sticker-saut" id="sticker-kitty" src="assets/deco/coeur-rouge.png" alt="">
 
   <!-- ========== LA GRANDE FENÊTRE DE NAVIGATEUR ========== -->
   <div class="navigateur">
@@ -151,9 +151,9 @@
               <div class="paint-corps">
                 <!-- la boîte à outils : data-taille = l'épaisseur du trait -->
                 <div class="outils">
-                  <button type="button" data-taille="3" class="actif" aria-label="Crayon fin">✏️</button>
-                  <button type="button" data-taille="10" aria-label="Gros pinceau">🖌️</button>
-                  <button type="button" data-taille="20" data-couleur="#ffffff" aria-label="Gomme">🧽</button>
+                  <button type="button" class="outil actif" data-taille="3" aria-label="Crayon fin">✏️</button>
+                  <button type="button" class="outil" data-taille="10" aria-label="Gros pinceau">🖌️</button>
+                  <button type="button" class="outil" data-taille="20" data-couleur="#ffffff" aria-label="Gomme">🧽</button>
                   <button type="button" id="effacer" aria-label="Tout effacer">🗑️</button>
                 </div>
 
