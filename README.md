@@ -1,6 +1,4 @@
-# Festi'JS — [Blog retro (provisoire on cherche)]
-
-> Remplissez ce fichier en séance 1. C'est votre premier commit.
+# Festi'JS — Blog rétro
 
 ## Le binôme
 
