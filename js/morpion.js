@@ -1,7 +1,5 @@
-// =========================================
 // Le morpion (croix et ronds), comme la grille du site lydels
 // Le visiteur joue les ♡, l'ordinateur joue les ✿
-// =========================================
 
 const casesMorpion = document.querySelectorAll(".case");
 const messageMorpion = document.querySelector("#message-morpion");
@@ -24,7 +22,6 @@ function chercherGagnant(symbole) {
   });
 }
 
-// Les cases encore vides
 function casesVides() {
   return Array.from(casesMorpion).filter((laCase) => laCase.textContent === "");
 }
@@ -80,7 +77,6 @@ casesMorpion.forEach((laCase) => {
   });
 });
 
-// Rejouer : on vide toutes les cases
 document.querySelector("#recommencer-morpion").addEventListener("click", () => {
   casesMorpion.forEach((laCase, i) => {
     laCase.textContent = "";

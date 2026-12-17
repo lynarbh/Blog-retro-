@@ -1,8 +1,6 @@
-// =========================================
 // Les effets de la souris (comme sur les blogs neocities d'exemple)
 // 1. Une traînée de paillettes suit la souris
 // 2. Des confettis éclatent à chaque clic
-// =========================================
 
 // Pas d'effet pour ceux qui ont désactivé les animations
 const sansAnimation = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

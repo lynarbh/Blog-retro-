@@ -1,8 +1,6 @@
-// =========================================
 // La playlist du lecteur CD
 // Des chansons du site uyumuyu + NewJeans et CORTIS, avec les clips officiels YouTube.
 // Quand une vidéo joue, le CD sort du boîtier et des notes s'envolent.
-// =========================================
 
 // Les morceaux : un titre et le code de la vidéo YouTube (chaînes officielles)
 const morceaux = [

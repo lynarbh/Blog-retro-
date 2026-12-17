@@ -27,6 +27,7 @@
    Sur un lien ou un bouton, l'étoile grossit et brille (baguette-clic.svg) */
 html {
   cursor: url("../assets/curseurs/baguette.svg") 7 1, auto;
+  scroll-behavior: smooth;   /* défilement doux quand on clique sur un onglet */
 }
 
 a,
@@ -66,14 +67,7 @@ body {
   font-size: 0.95rem;
 }
 
-/* Le défilement est doux quand on clique sur un onglet */
-html {
-  scroll-behavior: smooth;
-}
-
-/* =========================================
-   LA GRANDE FENÊTRE DE NAVIGATEUR
-   ========================================= */
+/* ===== LA GRANDE FENÊTRE DE NAVIGATEUR ===== */
 .navigateur {
   position: relative;
   z-index: 1;
@@ -153,9 +147,7 @@ html {
 .deco-banniere.gauche { left: 3%; top: 1rem; transform: rotate(-10deg); }
 .deco-banniere.droite { right: 2%; top: 0.3rem; width: 8.5rem; transform: rotate(8deg); }
 
-/* =========================================
-   LE STYLE "FENÊTRE" (profil, musique, calendrier, films)
-   ========================================= */
+/* ===== LE STYLE "FENÊTRE" (profil, musique, calendrier, films) ===== */
 .fenetre {
   background: var(--blanc);
   border: 2px solid var(--bleu-fonce);
@@ -195,9 +187,7 @@ html {
   margin: 0;
 }
 
-/* =========================================
-   LA GRILLE
-   ========================================= */
+/* ===== LA GRILLE ===== */
 /* Sur téléphone : une seule colonne */
 .grille {
   display: grid;
@@ -357,7 +347,6 @@ html {
   background: var(--blanc);
   border: 2px solid var(--rose);
   border-radius: 1rem;
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 .commandes button:active {
@@ -420,7 +409,6 @@ html {
   color: inherit;
   background: none;
   border: none;
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 .calendrier td button:hover {
@@ -448,9 +436,7 @@ html {
   color: var(--rose-fonce);
 }
 
-/* =========================================
-   LE CARNET (au centre)
-   ========================================= */
+/* ===== LE CARNET (au centre) ===== */
 .carnet {
   background: var(--blanc);
   border: 2px solid var(--bleu-fonce);
@@ -481,6 +467,7 @@ html {
 }
 
 .bande-stickers img {
+  position: relative;        /* pour pouvoir passer devant les autres */
   height: 2.4rem;
   transition: transform 0.2s;
 }
@@ -567,9 +554,7 @@ html {
 }
 
 
-/* =========================================
-   LE PAINT (mini-jeu dessin)
-   ========================================= */
+/* ===== LE PAINT (mini-jeu dessin) ===== */
 .paint,
 .jeu {
   background: #d4e9f7;                 /* le bleu-gris des vieux logiciels */
@@ -615,7 +600,6 @@ html {
   background: var(--rose-fonce);
   border: 2px outset var(--rose);
   padding: 0 0.6rem;
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 #tirage:hover {
@@ -643,7 +627,6 @@ html {
   font-size: 1rem;
   background: var(--blanc);
   border: 2px outset var(--bleu);
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 /* l'outil choisi (classe ajoutée par le JS) a l'air enfoncé */
@@ -677,7 +660,6 @@ html {
   height: 1.5rem;
   padding: 0;
   border: 2px inset var(--bleu);
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 /* la couleur choisie (classe ajoutée par le JS) */
@@ -705,9 +687,7 @@ html {
   to   { transform: scale(1);   opacity: 1; }
 }
 
-/* =========================================
-   LES MINI-JEUX
-   ========================================= */
+/* ===== LES MINI-JEUX ===== */
 /* les deux jeux côte à côte s'il y a la place, sinon l'un sous l'autre */
 .mini-jeux {
   display: grid;
@@ -733,7 +713,6 @@ html {
   color: var(--texte);
   background: var(--blanc);
   border: 2px outset var(--rose);
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 /* ---------- Jeu 1 : la pâtisserie ---------- */
@@ -750,7 +729,6 @@ html {
   border: 2px solid var(--blanc);
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--rose-fonce);
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 .glacage.actif {
@@ -1056,7 +1034,6 @@ html {
   border: 2px solid var(--rose);
   border-radius: 50%;
   box-shadow: 0 3px 0 var(--rose-fonce);
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 /* le bouton ✓ prend 2 cases */
@@ -1131,9 +1108,7 @@ html {
   color: var(--rose-fonce);
 }
 
-/* =========================================
-   LES FILMS (fenêtre de droite)
-   ========================================= */
+/* ===== LES FILMS (fenêtre de droite) ===== */
 .films {
   background: url("../assets/fond-pois-dentelle.jpg") center / cover;
 }
@@ -1162,7 +1137,6 @@ html {
 .filtres button {
   border-style: outset;
   padding: 0.2rem 0.6rem;
-  cursor: url("../assets/curseurs/baguette-clic.svg") 7 1, pointer;
 }
 
 .filtres button:hover {
@@ -1265,7 +1239,6 @@ html {
   line-height: 1.3;
 }
 
-/* "film", "réalisé par"... en minuscules, comme sur l'affiche */
 /* le bouton "▶ où regarder" (ouvre JustWatch dans un nouvel onglet) */
 .carte .regarder {
   display: block;
@@ -1290,9 +1263,7 @@ html {
   margin-right: 0.4rem;
 }
 
-/* =========================================
-   LES ONGLETS
-   ========================================= */
+/* ===== LES ONGLETS ===== */
 /* Sur téléphone : une rangée d'onglets */
 .onglets {
   display: flex;
@@ -1316,9 +1287,7 @@ html {
   background: var(--rose-clair);
 }
 
-/* =========================================
-   LE BANDEAU "DERNIÈRE MISE À JOUR"
-   ========================================= */
+/* ===== LE BANDEAU "DERNIÈRE MISE À JOUR" ===== */
 .maj {
   display: flex;
   align-items: center;
@@ -1354,9 +1323,7 @@ html {
   to { transform: translateX(-100%); }
 }
 
-/* =========================================
-   LES PETITES ANIMATIONS
-   ========================================= */
+/* ===== LES PETITES ANIMATIONS ===== */
 
 /* 0. Les textes animés, comme sur les blogs neocities d'exemple */
 
@@ -1476,6 +1443,7 @@ html {
   display: none;             /* cachés sur téléphone */
   position: absolute;
   z-index: 3;
+  image-rendering: pixelated;
   filter: drop-shadow(3px 3px 0 var(--blanc)) drop-shadow(2px 2px 0 var(--rose-fonce));
   animation: flotte 3s ease-in-out infinite;   /* flotte doucement de haut en bas */
 }
@@ -1540,10 +1508,6 @@ html {
   animation-delay: 0.8s;
 }
 
-.sticker-saut {
-  image-rendering: pixelated;
-}
-
 /* Tous les stickers se déplacent à la souris (voir stickers.js) */
 .sticker-saut,
 .deco-banniere,
@@ -1551,10 +1515,6 @@ html {
 .gif {
   cursor: grab;              /* la main ouverte */
   touch-action: none;        /* sur téléphone : déplacer sans faire défiler */
-}
-
-.bande-stickers img {
-  position: relative;        /* pour pouvoir passer devant les autres */
 }
 
 /* le sticker qu'on tient : main fermée, et il passe devant */
@@ -1625,9 +1585,7 @@ html {
   100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
 }
 
-/* =========================================
-   7. NOUVEAUTÉS (inspirées de lydels, 14-4ml, akibaten)
-   ========================================= */
+/* ===== 7. NOUVEAUTÉS (inspirées de lydels, 14-4ml, akibaten) ===== */
 
 /* ---------- Les textes animés lettre par lettre (voir textes.js) ---------- */
 .arc-en-ciel span,
@@ -1996,38 +1954,9 @@ html {
 
 /* Pas d'animation pour ceux qui l'ont désactivée */
 @media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
   .chute { display: none; }
-  .sticker-saut,
-  .cd,
-  .saute,
-  .clignote,
-  .coffre.ouvert .paillette,
-  .boitier-cd.joue .note,
-  .titre-chanson span,
-  .vague span,
-  .page-carnet h2,
-  .banniere p,
-  .profil h2,
-  .maj-titre,
-  .porte.tremble,
-  .zone-gateau.gagne .bravo,
-  .zone-gateau.gagne .mangeur,
-  .paint-statut.nouveau,
-  .maj-texte span,
-  .arc-en-ciel span,
-  .grelotte span,
-  .retourne span,
-  .zigzag > span,
-  .a-cacher,
-  .case.gagnante,
-  .entree-bouton,
-  .boutons-sites a:hover img {
-    animation: none;
-  }
   .entree { transition-duration: 0.01s; }
-  .piste {
-    animation: none;
-  }
   .carrousel { overflow-x: auto; }
   .maj-texte span { padding-left: 0; }
   .coffre.ouvert .paillette { opacity: 1; }
@@ -2035,9 +1964,7 @@ html {
   html { scroll-behavior: auto; }
 }
 
-/* =========================================
-   GRAND ÉCRAN (ordinateur)
-   ========================================= */
+/* ===== GRAND ÉCRAN (ordinateur) ===== */
 @media (min-width: 900px) {
   .grille {
     /* 4 colonnes : gauche | carnet | films | onglets */
@@ -2052,10 +1979,8 @@ html {
   .films          { grid-area: films; }
   .onglets        { grid-area: onglets; }
 
-  /* le carnet et les films défilent à l'intérieur, comme sur les vieux blogs */
-  /* le carnet et les films prennent toute la hauteur de la ligne
-     (comme la colonne de gauche) : pas de trou en bas.
-     "contain: size" = leur contenu ne les agrandit pas, il défile dedans */
+  /* le carnet et les films font la hauteur de la colonne de gauche
+     et défilent à l'intérieur */
   .carnet,
   .films {
     align-self: stretch;

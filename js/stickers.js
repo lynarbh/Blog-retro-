@@ -1,7 +1,5 @@
-// =========================================
 // Les stickers du site : on peut les déplacer à la souris,
 // et ils sautent quand on clique dessus
-// =========================================
 
 // Tous les stickers : autour de la page, dans la bannière, dans la bande et les gifs
 const stickers = document.querySelectorAll(".sticker-saut, .deco-banniere, .bande-stickers img, .gif");
@@ -37,10 +35,7 @@ stickers.forEach((sticker) => {
         // la bouteille s'ouvre : pschitt + des bulles (comme sur le site uyumuyu)
         ouvrirBouteille(sticker);
       } else {
-        // un petit "boing" (son libre de droits, Freesound CC0)
-        const boing = new Audio("assets/sons/boing.mp3");
-        boing.volume = 0.4;
-        boing.play();
+        jouer("boing", 0.4);
       }
     }
   });
@@ -76,10 +71,7 @@ document.addEventListener("pointerup", () => {
 
 // ---------- LA BOUTEILLE DE RAMUNE : pschitt + des bulles ----------
 function ouvrirBouteille(bouteille) {
-  // le bruit de la bouteille qu'on ouvre (son libre de droits, Freesound CC0)
-  const pschitt = new Audio("assets/sons/bouteille.mp3");
-  pschitt.volume = 0.5;
-  pschitt.play();
+  jouer("bouteille");
 
   // le goulot de la bouteille, là d'où sortent les bulles
   const cadre = bouteille.getBoundingClientRect();

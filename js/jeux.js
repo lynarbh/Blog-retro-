@@ -1,18 +1,14 @@
-// =========================================
 // Les mini-jeux (inspirés des fichiers Animate du cours)
 // 1. La pâtisserie : attraper et poser des bonbons sur le gâteau
 // 2. La boîte à bijoux : taper le bon code
-// =========================================
-
 
 // ---------- LES SONS (comme createjs.Sound.play dans le cours) ----------
 // Les sons sont dans assets/sons (sons libres de droits, Freesound CC0)
-function jouer(nom) {
+function jouer(nom, volume = 0.5) {
   const son = new Audio("assets/sons/" + nom + ".mp3");
-  son.volume = 0.5;
+  son.volume = volume;
   son.play();
 }
-
 
 // ---------- JEU 1 : LA PÂTISSERIE ----------
 const zoneGateau = document.querySelector(".zone-gateau");
@@ -26,8 +22,7 @@ document.querySelectorAll(".glacage").forEach((bouton) => {
   bouton.addEventListener("click", () => {
     // La variable CSS --glacage colore les deux étages
     gateau.style.setProperty("--glacage", bouton.dataset.couleur);
-    document.querySelectorAll(".glacage").forEach((b) => b.classList.remove("actif"));
-    bouton.classList.add("actif");
+    allumer(bouton, ".glacage");
     jouer("clic");
   });
 });
@@ -127,7 +122,6 @@ document.querySelector("#recommencer-gateau").addEventListener("click", () => {
   messageGateau.textContent = "Le gâteau attend sa fraise…";
 });
 
-
 // ---------- JEU 2 : LA BOÎTE À BIJOUX ----------
 const code = "2000";      // le bon code
 let codeTape = "";        // ce que le visiteur a tapé
@@ -138,7 +132,6 @@ const porte = document.querySelector("#porte");
 const coffre = document.querySelector(".coffre");
 const messageCoffre = document.querySelector("#message-coffre");
 
-// Les textes de l'écran
 const texteDepart = "Saisir code";
 const texteOuvert = "Ouverture ♡";
 const texteErreur = "Code erroné";
@@ -146,7 +139,6 @@ const texteErreur = "Code erroné";
 // Chaque touche ajoute son chiffre
 document.querySelectorAll(".touche").forEach((touche) => {
   touche.addEventListener("click", () => {
-    // 4 chiffres maximum
     if (codeTape.length < 4) {
       codeTape = codeTape + touche.dataset.chiffre;
       jouer("touche");

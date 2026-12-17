@@ -1,11 +1,9 @@
-// =========================================
 // Les textes animés, lettre par lettre (comme sur les blogs neocities)
 // - .vague       : chaque lettre saute à son tour
 // - .arc-en-ciel : chaque lettre change de couleur
 // - .grelotte    : les lettres tremblent comme si elles avaient froid
 // - .retourne    : les lettres se retournent comme des cartes
 // + l'écran d'entrée, avec un texte qui s'écrit tout seul
-// =========================================
 
 // ---------- LE CARROUSEL ----------
 // Je recopie chaque carte à la suite : quand la 1re série est passée,
@@ -18,17 +16,14 @@ piste.querySelectorAll(".carte-carrousel").forEach((carte) => {
   piste.appendChild(copie);
 });
 
-
 // ---------- LES LETTRES ANIMÉES ----------
 document.querySelectorAll(".vague, .arc-en-ciel, .grelotte, .retourne").forEach((texte) => {
   const phrase = texte.textContent;
 
-  // Je prends les lettres une par une
   const lettres = phrase.split("");
   texte.textContent = "";
 
   lettres.forEach((lettre, i) => {
-    // Chaque lettre va dans son propre <span>
     const span = document.createElement("span");
     span.textContent = lettre;
     span.setAttribute("aria-hidden", "true"); // le lecteur d'écran lit la phrase entière
@@ -45,7 +40,6 @@ document.querySelectorAll(".vague, .arc-en-ciel, .grelotte, .retourne").forEach(
     texte.appendChild(pourLecteur);
   }
 });
-
 
 // ---------- LES TEXTES CACHÉS DERRIÈRE UN BOUTON ----------
 // Le bouton dit quel texte il montre avec aria-controls (l'id du texte)
@@ -82,7 +76,6 @@ const ecriture = setInterval(() => {
   }
 }, 100);
 
-// Le bouton pour entrer sur le blog
 const boutonEntrer = document.querySelector("#entrer");
 boutonEntrer.focus();
 boutonEntrer.addEventListener("click", () => {

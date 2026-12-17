@@ -1,7 +1,5 @@
-// =========================================
 // Mini-jeu : Que dessiner ?
 // Un thème au hasard, puis on dessine sur la feuille.
-// =========================================
 
 // ---------- Les thèmes à tirer au sort ----------
 const themes = [
@@ -20,7 +18,6 @@ const themes = [
 ];
 
 // ---------- Le tirage ----------
-// Je trouve le bouton et le message
 const tirage = document.querySelector("#tirage");
 const theme = document.querySelector("#theme");
 
@@ -28,7 +25,6 @@ const theme = document.querySelector("#theme");
 let dernier = -1;
 
 tirage.addEventListener("click", () => {
-  // Un index au hasard
   let i = Math.floor(Math.random() * themes.length);
   // Tant que c'est le même que la dernière fois, je retire
   while (i === dernier) {
@@ -98,12 +94,9 @@ let couleurChoisie = "#5a2a4a";
 
 document.querySelectorAll(".palette button").forEach((bouton) => {
   bouton.addEventListener("click", () => {
-    // Je change la couleur du crayon
     couleurChoisie = bouton.dataset.couleur;
     crayon.strokeStyle = couleurChoisie;
-    // J'allume la couleur choisie (et j'éteins les autres)
-    document.querySelectorAll(".palette button").forEach((b) => b.classList.remove("actif"));
-    bouton.classList.add("actif");
+    allumer(bouton, ".palette button");
   });
 });
 
@@ -112,16 +105,9 @@ document.querySelectorAll(".palette button").forEach((bouton) => {
 document.querySelectorAll(".outil").forEach((outil) => {
   outil.addEventListener("click", () => {
     crayon.lineWidth = outil.dataset.taille;
-    if (outil.dataset.couleur) {
-      // la gomme : on dessine en blanc
-      crayon.strokeStyle = outil.dataset.couleur;
-    } else {
-      // crayon ou pinceau : on reprend la couleur choisie
-      crayon.strokeStyle = couleurChoisie;
-    }
-    // J'allume l'outil choisi (et j'éteins les autres)
-    document.querySelectorAll(".outils button").forEach((b) => b.classList.remove("actif"));
-    outil.classList.add("actif");
+    // la gomme a sa couleur (blanc), sinon je reprends la couleur choisie
+    crayon.strokeStyle = outil.dataset.couleur || couleurChoisie;
+    allumer(outil, ".outils button");
   });
 });
 

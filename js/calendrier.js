@@ -1,14 +1,11 @@
-// =========================================
 // Calendrier du mois en cours, avec aujourd'hui en rose
 // On peut cliquer sur un jour pour le choisir
-// =========================================
 
 const nomsMois = [
   "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
   "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre",
 ];
 
-// La date d'aujourd'hui
 const aujourdhui = new Date();
 const annee = aujourdhui.getFullYear();
 const mois = aujourdhui.getMonth(); // de 0 (janvier) à 11 (décembre)
@@ -31,11 +28,8 @@ for (let i = 0; i < decalage; i++) {
   cases += "<td></td>";
 }
 for (let jour = 1; jour <= nbJours; jour++) {
-  if (jour === aujourdhui.getDate()) {
-    cases += '<td class="aujourdhui"><button type="button">' + jour + "</button></td>";
-  } else {
-    cases += '<td><button type="button">' + jour + "</button></td>";
-  }
+  const classe = jour === aujourdhui.getDate() ? "aujourdhui" : "";
+  cases += `<td class="${classe}"><button type="button">${jour}</button></td>`;
   // Après le dimanche, je passe à la ligne suivante (sauf après le dernier jour)
   if ((decalage + jour) % 7 === 0 && jour < nbJours) {
     cases += "</tr><tr>";

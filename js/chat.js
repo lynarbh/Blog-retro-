@@ -1,9 +1,7 @@
-// =========================================
 // Le petit chat qui suit la souris (comme "oneko" dans Vencord / Discord)
 // Image du chat : oneko.gif (projet oneko.js d'adryd, licence MIT)
 // L'image contient toutes les poses du chat, chacune fait 32 x 32 px :
 // on montre la bonne pose en décalant le fond (background-position).
-// =========================================
 
 // Pas de chat pour ceux qui ont désactivé les animations
 const pasDeChat = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
