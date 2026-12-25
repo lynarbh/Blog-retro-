@@ -31,7 +31,7 @@ window.onYouTubeIframeAPIReady = () => {
     events: {
       // Le lecteur est prêt : si on est déjà entré sur le blog, la musique démarre
       onReady: () => {
-        if (document.querySelector("#entree") === null) {
+        if (document.querySelector("#entree").classList.contains("partie")) {
           lecteur.playVideo();
         }
       },

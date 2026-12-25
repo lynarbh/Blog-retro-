@@ -3,29 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog rétro</title>
+  <title>Pop Studio 2000</title>
   <!-- polices Google Fonts : VT323 (pixel), Oswald (cartes films), Mochiy Pop One (gros titre tout rond) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&family=Oswald:wght@300;700&family=Mochiy+Pop+One&family=Averia+Sans+Libre:ital,wght@0,400;0,700;1,400;1,700&family=DotGothic16&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ========== L'ÉCRAN D'ENTRÉE (comme sur le site 14-4ml) ========== -->
+  <!-- ========== PAGE 1 : L'ÉCRAN D'ENTRÉE (comme sur le site 14-4ml) ========== -->
   <div class="entree" id="entree" role="dialog" aria-modal="true" aria-labelledby="entree-titre">
     <div class="entree-boite">
       <!-- ce texte s'écrit tout seul, lettre par lettre (textes.js) -->
-      <p class="entree-petit" id="machine">tu arrives sur...</p>
-      <p class="entree-titre retourne" id="entree-titre">blog rétro</p>
-      <p>avant d'entrer, sache que ce site...</p>
+      <p class="entree-petit" id="texte-machine">tu arrives sur...</p>
+      <img class="logo logo-entree" id="entree-titre" src="assets/logo.png" alt="Pop Studio 2000" width="967" height="542">
       <ul>
-        <li>→ a besoin du <b>javascript</b> pour les jeux, la musique et le chat.</li>
-        <li>→ contient <b>beaucoup trop</b> de gifs et de paillettes.</li>
         <li>→ n'est <b>pas du tout</b> ergonomique (c'est fait exprès ♡).</li>
         <li>→ a été pensé pour un écran d'ordinateur, comme en 2005.</li>
         <li>→ est <b class="arc-en-ciel">très très rose</b>.</li>
       </ul>
       <p class="entree-question"><span class="arc-en-ciel gros">« je suis prête, emmène-moi... »</span></p>
-      <button type="button" class="entree-bouton" id="entrer">...sur le blog ♡</button>
+      <button type="button" class="entree-bouton" id="bouton-entrer">...sur le blog ♡</button>
     </div>
   </div>
 
@@ -36,73 +33,67 @@
     <span><img src="assets/gifs/coeur-sourire.gif" alt=""></span><span>✿</span><span><img src="assets/deco/flan.png" alt=""></span><span><img src="assets/gifs/etincelle.gif" alt=""></span>
   </div>
 
-  <!-- Stickers posés autour de la fenêtre : on peut cliquer dessus, ils sautent ! -->
-  <!-- la bouteille de ramune Hello Kitty (comme sur le site uyumuyu) : clique dessus ! -->
-  <img class="sticker-saut" id="sticker-ramune" src="assets/deco/ramune.png" alt="">
-  <img class="sticker-saut" id="sticker-dango" src="assets/deco/dango.png" alt="">
-  <img class="sticker-saut" id="sticker-telephone" src="assets/deco/telephone.png" alt="">
-  <img class="sticker-saut" id="sticker-kitty" src="assets/deco/coeur-rouge.png" alt="">
-  <!-- des gifs rétro (archives GeoCities de GifCities) -->
-  <img class="sticker-saut" id="gif-hamster" src="assets/gifs/hamster-debout.gif" alt="">
-  <img class="sticker-saut" id="gif-melody" src="assets/gifs/melody.gif" alt="">
-  <img class="sticker-saut" id="gif-poste" src="assets/gifs/kitty-poste.gif" alt="">
-  <img class="sticker-saut" id="gif-pochacco" src="assets/gifs/pochacco.gif" alt="">
-  <!-- Deux persos en entier, fixés sur les bords de l'écran (ils ne bougent pas quand on défile) -->
-  <!-- à gauche : Leon en 3D (Resident Evil 4) -->
-  <img class="perso-fixe" id="perso-leon" src="assets/deco/leon.png" alt="">
-  <!-- à droite : Sawako en 2D (Kimi ni Todoke) -->
-  <img class="perso-fixe" id="perso-sawako" src="assets/deco/sawako.png" alt="">
-
-  <!-- ========== LA GRANDE FENÊTRE DE NAVIGATEUR ========== -->
+  <!-- ========== PAGE 2 : LE BLOG (une grande fenêtre de navigateur) ========== -->
   <div class="navigateur">
 
     <!-- La barre du haut, comme un vieux navigateur -->
-    <div class="barre-nav" aria-hidden="true">
-      <span>blog-retro.html</span>
-      <span class="ronds"><i></i><i></i><i></i></span>
+    <div class="barre-nav">
+      <!-- la flèche qui ramène à l'écran d'entrée (voir textes.js) -->
+      <button type="button" class="bouton-retour" id="bouton-retour" aria-label="Retour à la page d'entrée">retour</button>
+      <span class="adresse" aria-hidden="true">blog-retro.html</span>
+      <span class="ronds" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
 
-    <!-- Le carrousel qui défile tout seul : il s'arrête quand la souris est dessus -->
+    <!-- ===== LE CARROUSEL D'ICÔNES (images dans assets/carrousel) ===== -->
+    <!-- Il défile tout seul : il s'arrête quand la souris est dessus -->
     <nav class="carrousel" aria-label="Raccourcis">
       <!-- textes.js recopie les cartes à la suite, pour que le défilement ne s'arrête jamais -->
-      <div class="piste" id="piste">
+      <div class="piste-carrousel" id="piste-carrousel">
         <a class="carte-carrousel" href="#accueil"><img src="assets/deco/chatons.png" alt=""><span class="arc-en-ciel">à propos</span></a>
-        <a class="carte-carrousel" href="#boitier-cd"><img src="assets/deco/kitty-fraise.png" alt=""><span class="arc-en-ciel">la playlist</span></a>
-        <a class="carte-carrousel" href="#coin-dessin"><img src="assets/gifs/baguette.gif" alt=""><span class="arc-en-ciel">dessine</span></a>
-        <a class="carte-carrousel" href="#coin-avatar"><img src="assets/deco/bebe-fraise.png" alt=""><span class="arc-en-ciel">l'avatar</span></a>
-        <a class="carte-carrousel" href="#coin-jeux"><img src="assets/gifs/gateau.gif" alt=""><span class="arc-en-ciel">pâtisserie</span></a>
+        <a class="carte-carrousel" href="#boitier-cd"><img src="assets/carrousel/icone-playlist-ipod.png" alt=""><span class="arc-en-ciel">la playlist</span></a>
+        <a class="carte-carrousel" href="#coin-dessin"><img src="assets/carrousel/icone-dessine-stylo.png" alt=""><span class="arc-en-ciel">dessine</span></a>
+        <a class="carte-carrousel" href="#coin-avatar"><img src="assets/carrousel/icone-avatar-barbie.png" alt=""><span class="arc-en-ciel">l'avatar</span></a>
+        <a class="carte-carrousel" href="#coin-jeux"><img src="assets/carrousel/icone-patisserie-cupcake.png" alt=""><span class="arc-en-ciel">pâtisserie</span></a>
         <a class="carte-carrousel" href="#coin-jeux"><img src="assets/deco/tamagotchi.png" alt=""><span class="arc-en-ciel">le coffre</span></a>
-        <a class="carte-carrousel" href="#coin-morpion"><img src="assets/deco/bouton-coeur.png" alt=""><span class="arc-en-ciel">morpion</span></a>
-        <a class="carte-carrousel" href="#coin-films"><img src="assets/deco/pompompurin.png" alt=""><span class="arc-en-ciel">films</span></a>
-        <a class="carte-carrousel" href="#coin-sites"><img src="assets/deco/telephone.png" alt=""><span class="arc-en-ciel">sites aimés</span></a>
+        <a class="carte-carrousel" href="#coin-morpion"><img src="assets/carrousel/icone-morpion-ds.png" alt=""><span class="arc-en-ciel">morpion</span></a>
+        <a class="carte-carrousel" href="#coin-films"><img src="assets/carrousel/icone-films-appareil-photo.png" alt=""><span class="arc-en-ciel">films</span></a>
+        <a class="carte-carrousel" href="#coin-sites"><img src="assets/carrousel/icone-sites-aimes-ordinateur.png" alt=""><span class="arc-en-ciel">sites aimés</span></a>
       </div>
     </nav>
 
-    <!-- Le bandeau avec le gros titre -->
+    <!-- ===== LE BANDEAU AVEC LE LOGO ===== -->
     <header class="banniere">
-      <!-- chaque lettre saute à son tour (les lettres sont découpées par textes.js) -->
-      <h1 class="vague" aria-label="Blog rétro">Blog rétro</h1>
+      <h1><img class="logo" src="assets/logo.png" alt="Pop Studio 2000" width="967" height="542"></h1>
+      <!-- la bouteille de ramune Hello Kitty, à droite du logo : clique dessus, elle s'ouvre ! -->
+      <img class="sticker-saut" id="bouteille-ramune" src="assets/deco/bouteille-ramune.png" alt="">
       <p><img class="gif" src="assets/gifs/etincelle.gif" alt=""> <span class="arc-en-ciel gros">bienvenue dans les années 2000 ♡</span> <img class="gif" src="assets/gifs/etincelle.gif" alt=""></p>
       <img class="gif gif-parapluie" src="assets/gifs/kitty-parapluie.gif" alt="">
-      <img class="deco-banniere gauche" src="assets/deco/abeille.png" alt="">
-      <img class="deco-banniere droite" src="assets/deco/pompompurin.png" alt="">
     </header>
+
+    <!-- ===== LE MENU ===== -->
+    <nav class="menu" aria-label="Rubriques">
+      <a href="#accueil">accueil</a>
+      <a href="#coin-dessin">dessin</a>
+      <a href="#coin-avatar">avatar</a>
+      <a href="#coin-jeux">jeux</a>
+      <a href="#coin-films">films</a>
+    </nav>
 
     <div class="grille">
 
       <!-- ========== COLONNE DE GAUCHE ========== -->
       <aside class="colonne-gauche">
 
-        <!-- Le profil -->
+        <!-- Profil -->
         <section class="fenetre profil">
-          <img src="assets/deco/bebe-fraise.png" alt="">
+          <img src="assets/deco/profil-barbie.png" alt="">
           <div>
             <h2>Lyna &amp; Sophia</h2>
             <p>Humeur du jour :<br><span class="arc-en-ciel gros">nostalgique</span> <img class="gif" src="assets/gifs/coeur-sourire.gif" alt=""></p>
           </div>
         </section>
 
-        <!-- 1. Musique : un petit lecteur (encore décoratif) -->
+        <!-- Musique : le boîtier de CD et le lecteur -->
         <section class="fenetre musique">
           <!-- Le boîtier de CD : au survol, le disque sort en tournant
                (idée reprise du layout "cd case" de Valentine sur SpaceHey, refait en CSS) -->
@@ -114,7 +105,7 @@
             <img class="note" src="assets/gifs/notes-couleurs.gif" alt="">
             <img class="note" src="assets/gifs/cle-sol.gif" alt="">
             <div class="pochette">
-              <img src="assets/deco/kitty-fraise.png" alt="">
+              <img src="assets/deco/pochette-cd-kitty-fraise.png" alt="">
             </div>
           </div>
           <!-- La playlist (les mêmes chansons que le site uyumuyu), avec les clips officiels YouTube -->
@@ -129,7 +120,7 @@
           </p>
         </section>
 
-        <!-- 3 bis. Calendrier -->
+        <!-- Calendrier -->
         <section class="fenetre calendrier">
           <img class="gif gif-coin" src="assets/gifs/hamster.gif" alt="">
           <table>
@@ -147,7 +138,7 @@
           <p id="choix" aria-live="polite">Clique sur un jour ♡</p>
         </section>
 
-        <!-- Le morpion : la grille aux cases toutes rondes, comme sur le site lydels -->
+        <!-- Morpion : la grille aux cases toutes rondes, comme sur le site lydels -->
         <section class="fenetre morpion" id="coin-morpion">
           <h2>morpion.exe</h2>
           <p class="morpion-consigne"><span class="arc-en-ciel">toi ♡ contre l'ordi ✿</span></p>
@@ -166,7 +157,7 @@
           <button type="button" class="jeu-bouton" id="recommencer-morpion">Rejouer</button>
         </section>
 
-        <!-- Les sites qu'on aime : leurs petits boutons 88x31 (ils les proposent pour faire un lien) -->
+        <!-- Sites aimés : leurs petits boutons 88x31 (ils les proposent pour faire un lien) -->
         <section class="fenetre sites" id="coin-sites">
           <h2>sites dont je me suis inspiré</h2>
           <p class="zigzag"><span class="arc-en-ciel petit">✿ clique sur un bouton ✿</span></p>
@@ -205,7 +196,7 @@
         <!-- Les pages du carnet (papier ligné) -->
         <div class="pages">
 
-          <!-- Accueil -->
+          <!-- Page « à propos » -->
           <section class="page-carnet" id="accueil">
             <h2><span class="arc-en-ciel">à propos</span> <img src="assets/deco/flan.png" alt=""> <img class="gif" src="assets/gifs/chaton-dodo.gif" alt=""></h2>
             <div class="a-propos">
@@ -229,7 +220,7 @@
             </ul>
           </section>
 
-          <!-- 3. Dessin : une fenêtre façon Paint -->
+          <!-- Page « dessine » : une fenêtre façon Paint -->
           <section class="page-carnet" id="coin-dessin">
             <h2><span class="grelotte">dessine ✎</span> <img class="gif" src="assets/gifs/baguette.gif" alt=""></h2>
 
@@ -283,7 +274,7 @@
             </div>
           </section>
 
-          <!-- 2. Habillage -->
+          <!-- Page « habille ton avatar » -->
           <section class="page-carnet" id="coin-avatar">
             <h2><span class="retourne">habille ton avatar ★</span> <img class="gif" src="assets/gifs/papillon.gif" alt=""></h2>
             <div class="zone-avatar">
@@ -294,7 +285,7 @@
             </div>
           </section>
 
-          <!-- 4. Jeux -->
+          <!-- Page « jeux » -->
           <section class="page-carnet" id="coin-jeux">
             <h2><span class="vague">jeux ♥</span> <img class="gif" src="assets/gifs/ours-chef.gif" alt=""> <img class="gif" src="assets/gifs/gateau.gif" alt=""></h2>
 
@@ -433,7 +424,7 @@
         </div>
       </main>
 
-      <!-- ========== 5. FILMS (fenêtre qui défile, à droite) ========== -->
+      <!-- ========== COLONNE DE DROITE : LES FILMS (elle défile) ========== -->
       <aside class="fenetre films" id="coin-films">
         <h2><span class="grelotte">✿ Films &amp; séries</span> <img class="gif" src="assets/gifs/nuage.gif" alt=""></h2>
 
@@ -467,14 +458,6 @@
         <ul id="programme"></ul>
       </aside>
 
-      <!-- ========== LES ONGLETS (sur le bord droit) ========== -->
-      <nav class="onglets" aria-label="Rubriques">
-        <a href="#accueil">accueil</a>
-        <a href="#coin-dessin">dessin</a>
-        <a href="#coin-avatar">avatar</a>
-        <a href="#coin-jeux">jeux</a>
-        <a href="#coin-films">films</a>
-      </nav>
 
     </div>
 

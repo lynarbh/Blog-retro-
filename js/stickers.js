@@ -2,7 +2,7 @@
 // et ils sautent quand on clique dessus
 
 // Tous les stickers : autour de la page, dans la bannière, dans la bande et les gifs
-const stickers = document.querySelectorAll(".sticker-saut, .deco-banniere, .bande-stickers img, .gif");
+const stickers = document.querySelectorAll(".sticker-saut, .bande-stickers img, .gif");
 
 // Le sticker qu'on tient (null = aucun)
 let stickerTenu = null;
@@ -31,7 +31,7 @@ stickers.forEach((sticker) => {
   sticker.addEventListener("click", () => {
     if (aBouge === false) {
       sticker.classList.add("saute");
-      if (sticker.id === "sticker-ramune") {
+      if (sticker.id === "bouteille-ramune") {
         // la bouteille s'ouvre : pschitt + des bulles (comme sur le site uyumuyu)
         ouvrirBouteille(sticker);
       } else {

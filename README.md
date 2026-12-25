@@ -31,11 +31,34 @@ Ouvrir `index.html` avec un serveur local (extension Live Server de VS Code)
 ## Arborescence
 
 ```
-index.html          page d'accueil
-css/style.css       styles (mobile first)
-js/main.js          point d'entrée JavaScript (module ES)
-data/evenements.js  les données du festival
-assets/             images, sons, vidéos
+index.html               toute la page (écran d'entrée + blog)
+css/style.css            styles (mobile first), avec un sommaire en haut
+data/evenements.js       la liste des films et séries
+
+js/main.js               affiche les films, filtres, recherche et tri
+js/Evenement.js          modèle d'un film ou d'une série
+js/textes.js             textes animés, carrousel, écran d'entrée, flèche retour
+js/musique.js            lecteur de musique
+js/dessin.js             zone de dessin
+js/jeux.js               pâtisserie et coffre
+js/morpion.js            morpion
+js/calendrier.js         calendrier
+js/stickers.js           stickers à déplacer, bouteille à bulles
+js/chat.js               petit chat qui suit la souris
+js/souris.js             effets de la souris
+
+assets/logo.png          le logo
+assets/carrousel/        icônes du carrousel en haut
+assets/fonds/            images de fond
+assets/deco/             stickers et petites images
+assets/gifs/             gifs animés
+assets/films/            affiches des films et séries
+assets/jeux/             images des jeux en ligne
+assets/boutons/          boutons des sites aimés
+assets/curseurs/         curseur de la souris
+assets/chat/             le petit chat
+assets/sons/             bruitages
+assets/non-utilises/     anciennes images, plus utilisées sur le site
 ```
 
 ## Journal de bord

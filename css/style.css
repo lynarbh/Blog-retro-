@@ -1,10 +1,27 @@
 /* =========================================
-   Blog rétro — style blog neocities des années 2000
+   Pop Studio 2000 — style blog neocities des années 2000
    Une grande fenêtre de navigateur, un carnet ligné au centre,
-   des onglets sur le côté et plein de stickers.
+   un menu en haut et des stickers.
    Mobile first : d'abord le téléphone,
    puis on change la grille sur grand écran.
    ========================================= */
+
+/* SOMMAIRE — pour aller à une partie : Cmd + F, puis tape son nom
+   - LA GRANDE FENÊTRE        (cadre du blog, bandeau avec le logo)
+   - LE STYLE "FENÊTRE"       (cadre des petites cases)
+   - LA GRILLE                (colonne de gauche : profil, musique, calendrier)
+   - LE CARNET                (au centre)
+   - LE PAINT                 (zone de dessin)
+   - LES MINI-JEUX            (pâtisserie, coffre)
+   - LES FILMS                (à droite)
+   - LE MENU                  (sous le logo)
+   - LE BANDEAU "DERNIÈRE     (en bas)
+   - LES PETITES ANIMATIONS   (stickers, bouteille, souris)
+   - L'écran d'entrée         (page 1 : fond rose, logo)
+   - Le morpion
+   - Le carrousel             (icônes tout en haut)
+   - GRAND ÉCRAN              (réglages pour ordinateur)
+   - LES BOUTONS BRILLANTS    (boutons roses et flèche retour) */
 
 /* Couleurs (à changer ici facilement) */
 :root {
@@ -16,6 +33,7 @@
   --bleu-fonce: #6fb6e0;
   --blanc: #ffffff;
   --texte: #5a2a4a;
+  --espace: 0.9rem;    /* espace à gauche et à droite du blog, sur petit écran */
 }
 
 /* Base */
@@ -27,7 +45,7 @@
    Sur un lien ou un bouton, l'étoile grossit et brille (baguette-clic.svg) */
 html {
   cursor: url("../assets/curseurs/baguette.svg") 7 1, auto;
-  scroll-behavior: smooth;   /* défilement doux quand on clique sur un onglet */
+  scroll-behavior: smooth;   /* défilement doux quand on clique dans le menu */
 }
 
 a,
@@ -42,8 +60,9 @@ body {
   font-family: "VT323", monospace;   /* police pixel */
   font-size: 1.2rem;
   color: var(--texte);
-  /* image de fond en mosaïque (changer 500px pour zoomer/dézoomer) */
-  background: url("../assets/fond-fleurs.jpg") 0 0 / 500px fixed;
+  /* les points roses : l'image fait la hauteur de l'écran, se répète sur les côtés
+     et ne bouge pas quand on défile */
+  background: #f9dbe2 url("../assets/fonds/fond-page-points-roses.jpg") center / auto 100% repeat-x fixed;
 }
 
 /* Les polices des blogs neocities qu'on aime :
@@ -55,7 +74,7 @@ body {
 .page-carnet h2,
 .sous-titre,
 .titre-chanson,
-.onglets a {
+.menu a {
   font-family: "Averia Sans Libre", "VT323", sans-serif;
   font-style: italic;
 }
@@ -72,6 +91,8 @@ body {
   position: relative;
   z-index: 1;
   max-width: 78rem;
+  /* l'espace vide à gauche et à droite (plus grand sur ordinateur, voir en bas) */
+  width: calc(100% - 2 * var(--espace));
   margin: 1rem auto;
   background: rgba(230, 246, 255, 0.85);     /* bleu très clair, un peu transparent */
   border: 2px solid var(--bleu-fonce);
@@ -90,6 +111,10 @@ body {
   border-radius: 6px 6px 0 0;
 }
 
+.ronds {
+  white-space: nowrap;         /* les 3 ronds restent sur la même ligne */
+}
+
 .ronds i {
   display: inline-block;
   width: 0.8rem;
@@ -103,26 +128,32 @@ body {
 .ronds i:nth-child(2) { background: #fff19a; }
 .ronds i:nth-child(3) { background: var(--rose); }
 
-/* ---------- Le bandeau avec le gros titre ---------- */
+/* ---------- Le bandeau avec le logo ---------- */
 .banniere {
   position: relative;
   padding: 1.5rem 1rem 1rem;
   text-align: center;
-  background: url("../assets/fond-pois-dentelle.jpg") center / cover;
+  background: url("../assets/fonds/fond-logo-et-films-rayures-pastel.jpg") center / cover;
   border-bottom: 2px solid var(--bleu-fonce);
 }
 
-/* le titre tout rond, rose avec un gros contour blanc */
+/* le logo à la place du titre (changer 29rem pour l'agrandir ou le réduire) */
 .banniere h1 {
   margin: 0;
-  font-family: "Mochiy Pop One", "VT323", sans-serif;
-  font-size: 2.2rem;                 /* plus gros sur grand écran (voir en bas) */
-  font-weight: normal;
-  color: var(--rose);
-  -webkit-text-stroke: 2px var(--rose-fonce);
-  paint-order: stroke fill;                    /* le contour passe derrière la couleur */
-  text-shadow: 4px 4px 0 var(--blanc), 6px 6px 0 var(--bleu-fonce);
-  letter-spacing: 0.05em;
+}
+
+.logo {
+  display: block;
+  width: 29rem;
+  max-width: 100%;            /* ne dépasse jamais sur téléphone */
+  height: auto;
+  margin: 0 auto;
+  animation: logo-flotte 3s ease-in-out infinite;
+}
+
+/* le logo monte et descend, sur les 2 pages (changer 16px pour qu'il bouge plus ou moins) */
+@keyframes logo-flotte {
+  50% { transform: translateY(-16px); }
 }
 
 .banniere p {
@@ -135,17 +166,6 @@ body {
   font-size: 1.4rem;
   color: var(--rose-fonce);
 }
-
-/* les deux stickers du bandeau */
-.deco-banniere {
-  display: none;              /* cachés sur téléphone */
-  position: absolute;
-  width: 6rem;
-  filter: drop-shadow(2px 2px 0 var(--blanc)) drop-shadow(2px 2px 0 var(--rose-fonce));
-}
-
-.deco-banniere.gauche { left: 3%; top: 1rem; transform: rotate(-10deg); }
-.deco-banniere.droite { right: 2%; top: 0.3rem; width: 8.5rem; transform: rotate(8deg); }
 
 /* ===== LE STYLE "FENÊTRE" (profil, musique, calendrier, films) ===== */
 .fenetre {
@@ -210,12 +230,10 @@ body {
   gap: 0.6rem;
 }
 
-.profil img {
-  width: 4.5rem;
-  background: var(--rose-clair);
-  border: 2px solid var(--rose);
-  border-radius: 50%;
-  padding: 0.2rem;
+/* le perso, en entier et sans cadre (changer height pour sa taille) */
+.profil > img {
+  flex-shrink: 0;            /* ne se fait pas écraser par le texte */
+  height: 8.4rem;
 }
 
 .profil h2 {
@@ -544,7 +562,7 @@ body {
   align-items: flex-end;
   min-height: 14rem;
   padding: 0.8rem;
-  background: url("../assets/fond-bulles.jpg") center / cover;
+  background: url("../assets/fonds/fond-avatar-bulles.jpg") center / cover;
   border: 2px solid var(--bleu-fonce);
   border-radius: 6px;
 }
@@ -1110,7 +1128,7 @@ body {
 
 /* ===== LES FILMS (fenêtre de droite) ===== */
 .films {
-  background: url("../assets/fond-pois-dentelle.jpg") center / cover;
+  background: url("../assets/fonds/fond-logo-et-films-rayures-pastel.jpg") center / cover;
 }
 
 /* ---------- Boutons filtres des films ---------- */
@@ -1263,16 +1281,18 @@ body {
   margin-right: 0.4rem;
 }
 
-/* ===== LES ONGLETS ===== */
-/* Sur téléphone : une rangée d'onglets */
-.onglets {
+/* ===== LE MENU, en haut sous le logo ===== */
+.menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.3rem;
-  order: -1;                 /* sur téléphone, les onglets passent en premier */
+  justify-content: center;
+  gap: 0.4rem 0.6rem;
+  padding: 0.5rem 0.8rem;
+  background: linear-gradient(var(--blanc), var(--rose-clair) 50%, #ffc4e1 52%, var(--rose-clair));
+  border-bottom: 2px solid var(--bleu-fonce);
 }
 
-.onglets a {
+.menu a {
   padding: 0.2rem 0.8rem;
   background: var(--blanc);
   color: var(--rose-fonce);
@@ -1282,8 +1302,8 @@ body {
   transition: background 0.2s, transform 0.2s;
 }
 
-.onglets a:hover,
-.onglets a:focus-visible {
+.menu a:hover,
+.menu a:focus-visible {
   background: var(--rose-clair);
 }
 
@@ -1438,7 +1458,7 @@ body {
   50% { transform: translateX(80px); }
 }
 
-/* 3. Les stickers autour de la fenêtre : ils flottent et sautent au clic */
+/* 3. Les stickers (comme la bouteille) : ils flottent et sautent au clic */
 .sticker-saut {
   display: none;             /* cachés sur téléphone */
   position: absolute;
@@ -1448,14 +1468,12 @@ body {
   animation: flotte 3s ease-in-out infinite;   /* flotte doucement de haut en bas */
 }
 
-#sticker-ramune    { width: 9rem; right: 0; top: 42rem; z-index: 4; }
-#sticker-dango     { width: 3.5rem; left: 1.5%; top: 38rem; }
-#sticker-telephone { width: 9.5rem; left: 0;  top: 9rem; }
-#sticker-kitty     { width: 6.5rem; right: 0.5%; top: 6rem; }
-
-#sticker-dango,
-#sticker-kitty {
-  animation-delay: 1.5s;     /* pas tous en même temps */
+/* la bouteille, juste à droite du logo (changer height pour sa taille) */
+#bouteille-ramune {
+  height: 16rem;
+  top: 1.8rem;
+  left: calc(50% + 15.5rem);   /* le milieu + la moitié du logo + un petit espace */
+  rotate: 8deg;
 }
 
 @keyframes flotte {
@@ -1497,20 +1515,8 @@ body {
   z-index: 1;
 }
 
-/* les gifs autour de la page (comme les autres stickers) */
-#gif-hamster  { width: 5.5rem; left: 1%;    top: 25rem; }
-#gif-melody   { width: 3.5rem; right: 1.5%; top: 20rem; }
-#gif-poste    { width: 4rem;   left: 2%;    top: 50rem; }
-#gif-pochacco { width: 6rem;   right: 0.5%; top: 31rem; }
-
-#gif-melody,
-#gif-poste {
-  animation-delay: 0.8s;
-}
-
 /* Tous les stickers se déplacent à la souris (voir stickers.js) */
 .sticker-saut,
-.deco-banniere,
 .bande-stickers img,
 .gif {
   cursor: grab;              /* la main ouverte */
@@ -1585,7 +1591,7 @@ body {
   100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
 }
 
-/* ===== 7. NOUVEAUTÉS (inspirées de lydels, 14-4ml, akibaten) ===== */
+/* ===== TEXTES ANIMÉS, ÉCRAN D'ENTRÉE, MORPION, CARROUSEL ===== */
 
 /* ---------- Les textes animés lettre par lettre (voir textes.js) ---------- */
 .arc-en-ciel span,
@@ -1703,15 +1709,61 @@ body {
 
 /* ---------- L'écran d'entrée (comme sur 14-4ml) ---------- */
 .entree {
+  --bande: clamp(0.7rem, 6vw, 5.5rem);   /* largeur de la bande à rayures */
   position: fixed;
   inset: 0;
   z-index: 9000;
   display: grid;
   place-items: center;
   padding: 1rem;
-  /* des pois roses sur fond bleu clair, flouté derrière */
-  background: radial-gradient(var(--rose-clair) 12%, transparent 14%) 0 0 / 2rem 2rem, rgba(230, 246, 255, 0.95);
+  overflow: hidden;
+  /* le fond rose, tout en CSS (la 1re ligne est devant, la dernière derrière) */
+  background:
+    /* la bande de rayures roses et blanches à gauche */
+    repeating-linear-gradient(#e0389a 0 1.4rem, var(--blanc) 1.4rem 2.8rem) 0 0 / var(--bande) 100% no-repeat,
+    /* l'ombre à côté de la bande */
+    linear-gradient(to right, rgba(170, 20, 105, 0.35), transparent) var(--bande) 0 / 0.8rem 100% no-repeat,
+    /* les grands traits blancs en arc de cercle, en haut */
+    radial-gradient(circle at 78% 115%, transparent 0 58vmax, rgba(255, 255, 255, 0.9) 58.2vmax 59.4vmax, transparent 59.6vmax 63vmax, rgba(255, 255, 255, 0.55) 63.2vmax 66vmax, transparent 66.2vmax),
+    /* les ronds roses et blancs, en bas à droite */
+    radial-gradient(circle at 100% 105%, #ffd3ea 0 9vmax, var(--blanc) 9.2vmax 10.5vmax, #ff9fd0 10.7vmax 17vmax, var(--blanc) 17.2vmax 18vmax, #ffc1e1 18.2vmax 25vmax, rgba(255, 255, 255, 0.85) 25.2vmax 27.5vmax, transparent 27.7vmax),
+    /* une grosse lumière blanche à gauche */
+    radial-gradient(circle at 22% 62%, var(--blanc) 0, rgba(255, 255, 255, 0.75) 16vmax, transparent 42vmax),
+    /* le dégradé rose */
+    linear-gradient(200deg, #ff5fb0, #ff9fd0 45%, #ffd9ec);
   transition: opacity 0.8s, transform 0.8s;
+}
+
+/* les petits points roses en bas à gauche, qui s'effacent vers le haut */
+.entree::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--bande);
+  bottom: 0;
+  width: 45vmax;
+  height: 32vmax;
+  background: radial-gradient(#ff6fb8 28%, transparent 32%) 0 0 / 0.9rem 0.9rem;
+  -webkit-mask-image: radial-gradient(circle at 0 100%, #000, transparent 70%);
+  mask-image: radial-gradient(circle at 0 100%, #000, transparent 70%);
+}
+
+/* l'arabesque en bas du fond, presque transparente (changer opacity pour la voir plus ou moins) */
+.entree::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--bande);
+  right: 0;
+  bottom: 1rem;
+  height: min(17vw, 28vh);
+  background: url("../assets/fonds/fond-entree-arabesque.svg") center bottom / contain no-repeat;
+  opacity: 0.3;
+}
+
+/* l'écran est caché : on peut le faire revenir avec la flèche "retour" */
+.entree[hidden] {
+  display: none;
 }
 
 /* on a cliqué sur "entrer" : l'écran s'envole */
@@ -1738,11 +1790,11 @@ body {
   color: var(--bleu-fonce);
 }
 
-.entree-titre {
-  margin: 0 0 0.6rem;
-  font-family: "Mochiy Pop One", sans-serif;
-  font-size: 2.6rem;
-  line-height: 1;
+/* le logo dans l'écran d'entrée : plus petit si l'écran n'est pas haut,
+   pour que le bouton reste toujours visible */
+.logo-entree {
+  width: min(100%, 52vh);
+  margin: 1rem auto 0.6rem;    /* de la place en haut pour flotter */
 }
 
 .entree-boite ul {
@@ -1872,31 +1924,6 @@ body {
   image-rendering: pixelated;
 }
 
-/* ---------- Leon (3D) et Sawako (2D), fixés sur les bords de l'écran ---------- */
-.perso-fixe {
-  display: none;              /* cachés sur téléphone (pas la place) */
-  position: fixed;            /* "fixed" : ils restent là même quand on fait défiler */
-  bottom: 0;
-  z-index: 5;                 /* devant la grande fenêtre */
-  height: 55vh;               /* de la tête aux pieds, sur un peu plus de la moitié de l'écran */
-  pointer-events: none;       /* on peut cliquer à travers */
-  filter: drop-shadow(4px 4px 0 var(--blanc)) drop-shadow(3px 3px 0 var(--rose-fonce));
-}
-
-#perso-leon {
-  left: -2rem;
-}
-
-#perso-sawako {
-  right: -4rem;
-}
-
-@media (min-width: 900px) {
-  .perso-fixe {
-    display: block;
-  }
-}
-
 /* ---------- Le carrousel tout en haut ---------- */
 .carrousel {
   overflow: hidden;           /* on ne voit que ce qui passe dans la bande */
@@ -1906,15 +1933,15 @@ body {
 }
 
 /* la piste : toutes les cartes en ligne, qui glissent vers la gauche */
-.piste {
+.piste-carrousel {
   display: flex;
   width: max-content;
   animation: carrousel 30s linear infinite;
 }
 
 /* la souris est dessus (ou le clavier) : le carrousel s'arrête */
-.carrousel:hover .piste,
-.carrousel:focus-within .piste {
+.carrousel:hover .piste-carrousel,
+.carrousel:focus-within .piste-carrousel {
   animation-play-state: paused;
 }
 
@@ -1952,6 +1979,11 @@ body {
   image-rendering: pixelated;
 }
 
+/* les images PNG restent lisses (seuls les gifs gardent leurs pixels) */
+.carte-carrousel img[src$=".png"] {
+  image-rendering: auto;
+}
+
 /* Pas d'animation pour ceux qui l'ont désactivée */
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
@@ -1967,17 +1999,15 @@ body {
 /* ===== GRAND ÉCRAN (ordinateur) ===== */
 @media (min-width: 900px) {
   .grille {
-    /* 4 colonnes : gauche | carnet | films | onglets */
-    grid-template-columns: 15rem minmax(0, 1fr) 22rem auto;
-    grid-template-areas: "gauche carnet films onglets";
+    /* 3 colonnes : gauche | carnet | films */
+    grid-template-columns: 15rem minmax(0, 1fr) 22rem;
+    grid-template-areas: "gauche carnet films";
     align-items: start;
-    padding-right: 0;
   }
 
   .colonne-gauche { grid-area: gauche; }
   .carnet         { grid-area: carnet; }
   .films          { grid-area: films; }
-  .onglets        { grid-area: onglets; }
 
   /* le carnet et les films font la hauteur de la colonne de gauche
      et défilent à l'intérieur */
@@ -2002,34 +2032,7 @@ body {
     overflow-y: auto;
   }
 
-  /* les onglets deviennent verticaux, collés au bord droit */
-  .onglets {
-    flex-direction: column;
-    gap: 0.4rem;
-    order: 0;
-    padding-top: 1rem;
-  }
-
-  .onglets a {
-    writing-mode: vertical-rl;       /* le texte se lit de haut en bas */
-    padding: 1rem 0.3rem;
-    border-left: none;
-    border-radius: 0 8px 8px 0;
-  }
-
-  /* au survol, l'onglet sort un peu */
-  .onglets a:hover,
-  .onglets a:focus-visible {
-    transform: translateX(6px);
-  }
-
-  /* le gros titre est plus gros */
-  .banniere h1 {
-    font-size: 4.5rem;
-  }
-
   /* les stickers apparaissent */
-  .deco-banniere,
   .sticker-saut {
     display: block;
   }
@@ -2041,8 +2044,141 @@ body {
   }
 }
 
+/* Assez de place : un grand espace vide de chaque côté, style rétro
+   (changer 11vw pour l'agrandir ou le réduire) */
+@media (min-width: 1200px) {
+  :root { --espace: 6vw; }
+}
+
+@media (min-width: 1400px) {
+  :root { --espace: 11vw; }
+}
+
 /* Une barre de défilement rose (navigateurs qui le permettent) */
 .pages,
 .films {
   scrollbar-color: var(--rose) var(--rose-clair);
+}
+
+/* ===== LES BOUTONS BRILLANTS (style bonbon rose) ===== */
+/* Seulement les boutons arrondis : les boutons carrés gardent leur style. */
+.entree-bouton,
+.montrer,
+.carte .regarder,
+.touche,
+.valider,
+.case,
+.menu a {
+  color: var(--blanc);
+  text-shadow: 0 1px 2px #a3126f, 0 0 2px #a3126f;   /* pour bien lire le blanc sur le rose */
+  background:
+    /* le reflet blanc en haut */
+    radial-gradient(ellipse at 50% 50%, var(--blanc) 55%, transparent 75%) 50% 3px / 45% 3px no-repeat,
+    /* les rayons plus clairs, en travers */
+    linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.22) 22% 38%, transparent 38% 55%, rgba(255, 255, 255, 0.22) 55% 63%, transparent 63%),
+    #ff78cf;
+  border: 2px solid #c4288e;
+  box-shadow: inset 0 0 0 3px #ff5cbd, inset 0 -5px 0 -2px #ffb3e2;
+}
+
+/* les formes : longue, ovale ou carrée aux coins ronds */
+.entree-bouton,
+.montrer {
+  padding: 0.45rem 1.5rem;
+  border-radius: 12px;
+}
+
+.carte .regarder {
+  padding: 0.3rem 0.4rem;
+  border-radius: 50% / 50%;
+}
+
+/* au survol, le bouton s'éclaire */
+.entree-bouton:hover,
+.montrer:hover,
+.carte .regarder:hover,
+.carte .regarder:focus-visible,
+.touche:hover,
+.case:hover,
+.menu a:hover,
+.menu a:focus-visible {
+  background-color: #ff97da;
+}
+
+/* la version foncée : bouton enfoncé, texte ouvert, ✓ et cases gagnantes */
+.entree-bouton:active,
+.montrer:active,
+.montrer[aria-expanded="true"],
+.carte .regarder:active,
+.touche:active,
+.valider,
+.case.gagnante {
+  background:
+    radial-gradient(ellipse at 50% 50%, var(--blanc) 55%, transparent 75%) 50% 1px / 45% 3px no-repeat,
+    linear-gradient(160deg, #dd319f 60%, #d02a93 60%);
+  border-color: #c4288e;
+  box-shadow: inset 0 0 0 3px #ff5cbd;
+}
+
+/* dans ces boutons, les lettres arc-en-ciel deviennent blanches (sinon illisibles sur le rose) */
+.montrer .arc-en-ciel span {
+  color: var(--blanc);
+  animation: none;
+}
+
+/* les flèches du lecteur de musique : deux triangles dessinés en SVG */
+.commandes button {
+  width: 2.5rem;
+  height: 2.75rem;
+  padding: 0;
+  font-size: 0;                /* cache ◀◀ et ▶▶, le lecteur d'écran lit l'aria-label */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cg%3E%3Cpath d='M32 6v32L7 22z' fill='%23ff78cf' stroke='%23c4288e' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M32 6v32L7 22z' fill='%23ff78cf' stroke='%23ff5cbd' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M30 10v24L11 22z' fill='%23ff8fd6'/%3E%3Cpath d='M12 18L28 7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  border: none;
+  border-radius: 0;
+}
+
+.commandes #suivant {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44'%3E%3Cg transform='matrix(-1 0 0 1 40 0)'%3E%3Cpath d='M32 6v32L7 22z' fill='%23ff78cf' stroke='%23c4288e' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M32 6v32L7 22z' fill='%23ff78cf' stroke='%23ff5cbd' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M30 10v24L11 22z' fill='%23ff8fd6'/%3E%3Cpath d='M12 18L28 7' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.commandes button:hover {
+  filter: brightness(1.08);
+}
+
+.commandes button:active {
+  background-color: transparent;
+  filter: brightness(0.85);
+}
+
+/* la flèche "retour", dans la barre tout en haut */
+.barre-nav .adresse {
+  margin-right: auto;          /* l'adresse reste à gauche, à côté de la flèche */
+}
+
+.bouton-retour {
+  margin-right: 0.8rem;
+  padding: 0.2rem 0.4rem 0.2rem 3rem;
+  font-family: inherit;
+  font-size: 1.3rem;
+  line-height: 1.9rem;
+  color: var(--rose-fonce);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 44'%3E%3Cg stroke-linejoin='round'%3E%3Cpath d='M26 7v9h23v12H26v9L7 22z' fill='%23ff78cf' stroke='%23c4288e' stroke-width='10'/%3E%3Cpath d='M26 7v9h23v12H26v9L7 22z' fill='%23ff78cf' stroke='%23ff5cbd' stroke-width='6'/%3E%3Cpath d='M24 12v7h22v6H24v7L11 22z' fill='%23ff97da'/%3E%3Cpath d='M11 18L23 8M32 17h14' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") left center / 2.8rem 2.2rem no-repeat;
+  border: none;
+}
+
+.bouton-retour:hover,
+.bouton-retour:focus-visible {
+  text-decoration: underline;
+  filter: brightness(1.08);
+}
+
+.bouton-retour:active {
+  filter: brightness(0.85);
+}
+
+/* les ronds de glaçage gardent leur couleur (elle sert au jeu), avec juste un reflet */
+.glacage {
+  background-image: radial-gradient(ellipse at 50% 20%, rgba(255, 255, 255, 0.95) 0 18%, transparent 32%) !important;
+  border-color: #ff5cbd;
+  box-shadow: 0 0 0 2px #c4288e;
 }

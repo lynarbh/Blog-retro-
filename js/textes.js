@@ -3,12 +3,12 @@
 // - .arc-en-ciel : chaque lettre change de couleur
 // - .grelotte    : les lettres tremblent comme si elles avaient froid
 // - .retourne    : les lettres se retournent comme des cartes
-// + l'écran d'entrée, avec un texte qui s'écrit tout seul
+// + le carrousel d'icônes, l'écran d'entrée et la flèche retour
 
 // ---------- LE CARROUSEL ----------
 // Je recopie chaque carte à la suite : quand la 1re série est passée,
 // la copie prend sa place et le défilement recommence sans à-coup.
-const piste = document.querySelector("#piste");
+const piste = document.querySelector("#piste-carrousel");
 piste.querySelectorAll(".carte-carrousel").forEach((carte) => {
   const copie = carte.cloneNode(true);
   copie.setAttribute("aria-hidden", "true"); // le lecteur d'écran ne lit pas les copies
@@ -62,7 +62,7 @@ document.querySelectorAll(".montrer").forEach((bouton) => {
 
 // ---------- L'ÉCRAN D'ENTRÉE (comme sur le site 14-4ml) ----------
 const entree = document.querySelector("#entree");
-const machine = document.querySelector("#machine");
+const machine = document.querySelector("#texte-machine");
 const texteMachine = machine.textContent;
 machine.textContent = "";
 
@@ -76,7 +76,7 @@ const ecriture = setInterval(() => {
   }
 }, 100);
 
-const boutonEntrer = document.querySelector("#entrer");
+const boutonEntrer = document.querySelector("#bouton-entrer");
 boutonEntrer.focus();
 boutonEntrer.addEventListener("click", () => {
   entree.classList.add("partie");
@@ -88,7 +88,22 @@ boutonEntrer.addEventListener("click", () => {
   }
 });
 
-// Quand l'écran a fini de disparaître, je l'enlève de la page
+// Quand l'écran a fini de disparaître, je le cache (sans l'enlever, pour pouvoir y revenir)
 entree.addEventListener("transitionend", () => {
-  entree.remove();
+  if (entree.classList.contains("partie")) {
+    entree.hidden = true;
+  }
+});
+
+// ---------- LA FLÈCHE RETOUR ----------
+// Elle fait revenir l'écran d'entrée et met la musique en pause
+document.querySelector("#bouton-retour").addEventListener("click", () => {
+  entree.hidden = false;
+  entree.offsetWidth; // oblige le navigateur à afficher l'écran avant de lancer l'animation
+  entree.classList.remove("partie");
+  jouer("clic");
+  if (lecteur !== null && typeof lecteur.pauseVideo === "function") {
+    lecteur.pauseVideo();
+  }
+  boutonEntrer.focus();
 });
