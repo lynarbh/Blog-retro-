@@ -2,6 +2,12 @@
 // Des chansons du site uyumuyu + NewJeans et CORTIS, avec les clips officiels YouTube.
 // Quand une vidéo joue, le CD sort du boîtier et des notes s'envolent.
 
+// Live Server ouvre le site sur 127.0.0.1, mais YouTube y bloque beaucoup de clips.
+// Sur localhost (la même chose, écrite autrement), ils marchent tous.
+if (location.hostname === "127.0.0.1") {
+  location.hostname = "localhost";
+}
+
 // Les morceaux : un titre et le code de la vidéo YouTube (chaînes officielles)
 const morceaux = [
   { titre: "Love Love Love - Epik High", video: "qdr0fZbuffY" },
